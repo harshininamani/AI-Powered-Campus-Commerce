@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </radialGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="360" height="270" fill="url(#bg)"/>
+  <ellipse cx="180" cy="236" rx="95" ry="12" fill="#0f172a" opacity="0.09"/>
+  <g filter="url(#sh)">
+
+    <circle cx="180" cy="136" r="76" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+    <polygon points="180,108 204,126 195,154 165,154 156,126" fill="#0f172a"/>
+    <polygon points="180,60 202,78 180,92 158,78" fill="#0f172a"/>
+    <polygon points="116,118 136,124 128,154 106,144" fill="#0f172a"/>
+    <polygon points="244,118 224,124 232,154 254,144" fill="#0f172a"/>
+    <polygon points="146,192 164,174 196,174 214,192" fill="#0f172a"/>
+    
+  </g>
+</svg>

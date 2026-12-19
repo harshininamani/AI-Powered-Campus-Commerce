@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Browse Products | AI Powered Campus Commerce{% endblock %}
+
+{% block content %}
+<div class="page-wrap">
+  <div class="workspace-grid">
+    <!-- Left Categories Sidebar -->
+    <aside class="sidebar-card">
+      <div class="sidebar-title">Categories</div>
+      <a href="{{ url_for('browse', category='All', q=query) }}" class="sidebar-link {% if selected_category == 'All' %}active{% endif %}">
+        <span>🏠</span> All Categories
+      </a>
+      {% set cat_icons = {'Books':'📚', 'Electronics':'🎧', 'Stationery':'✏️', 'Furniture':'🪑', 'Clothing':'👕', 'Others':'📦'} %}
+      {% for cat in categories %}
+        <a href="{{ url_for('browse', category=cat, q=query) }}" class="sidebar-link {% if selected_category == cat %}active{% endif %}">
+          <span>{{ cat_icons.get(cat, '📦') }}</span> {{ cat }}
+        </a>
+      {% endfor %}
+    </aside>
+
+    <!-- Main Browse Area -->
+    <section>
+      <div class="browse-header">
+        <h1>Browse Products</h1>
+        <form action="{{ url_for('browse') }}" method="GET" class="filter-bar">
+          <input type="hidden" name="category" value="{{ selected_category }}" />
+          <input type="text" name="q" value="{{ query }}" placeholder="Search products..." />
+          <select name="condition" onchange="this.form.submit()" aria-label="Filter by condition">
+            <option value="All" {% if selected_condition == 'All' %}selected{% endif %}>Condition: All</option>
+            <option value="New" {% if selected_condition == 'New' %}selected{% endif %}>New</option>
+            <option value="Good" {% if selected_condition == 'Good' %}selected{% endif %}>Good</option>
+            <option value="Used" {% if selected_condition == 'Used' %}selected{% endif %}>Used</option>
+          </select>
+          <select name="type" onchange="this.form.submit()" aria-label="Filter by transaction type">
+            <option value="All" {% if selected_tx == 'All' %}selected{% endif %}>Type: All</option>
+            <option value="Sell" {% if selected_tx == 'Sell' %}selected{% endif %}>Buy / Sell</option>
+            <option value="Exchange" {% if selected_tx == 'Exchange' %}selected{% endif %}>Exchange</option>
+            <option value="Rent" {% if selected_tx == 'Rent' %}selected{% endif %}>Rent</option>
+          </select>
+          <button type="submit" class="btn btn-navy" style="padding:9px 16px;">Search</button>
+        </form>
+      </div>
+
+      {% if recent_searches %}
+      <div style="margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="font-size:0.82rem;font-weight:700;color:var(--muted);">Recent Searches:</span>
+        {% for term in recent_searches %}
+          <a href="{{ url_for('browse', q=term) }}" style="background:#fff;border:1px solid var(--border);padding:3px 10px;border-radius:999px;font-size:0.8rem;">{{ term }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if products %}
+      <div class="products-grid">
+        {% for p in products %}
+        <article class="product-card">
+          <div class="product-thumb-wrap">
+            <span class="tx-pill">{{ p.transaction_type }}</span>
+            <img src="{{ p.image_url }}" alt="{{ p.name }}" />
+          </div>
+          <div class="product-body">
+            <div class="product-title">{{ p.name }}</div>
+            <div class="product-meta-row">
+              <span class="product-price">₹{{ "{:,}".format(p.expected_price|int) }}{% if p.transaction_type == 'Rent' %}<small style="font-size:0.72rem;color:var(--muted);">/wk</small>{% endif %}</span>
+              <span class="cond-badge cond-{{ p.condition }}">{{ p.condition }}</span>
+            </div>
+            <div class="seller-line">
+              Seller: {{ p.seller_name }} • {{ p.category }}
+            </div>
+            <a href="{{ url_for('product_detail', product_id=p._id) }}" class="btn btn-navy" style="width:100%;margin-top:auto;">
+              View Details
+            </a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="panel-card" style="text-align:center;padding:42px;">
+        <h3 style="color:var(--navy);margin-bottom:8px;">No matching campus products found</h3>
+        <p style="color:var(--muted);margin-bottom:16px;">Try clearing filters or search keywords, or list a new item yourself.</p>
+        <a href="{{ url_for('browse') }}" class="btn btn-yellow">Reset Filters</a>
+      </div>
+      {% endif %}
+
+      {% if recommendations %}
+      <div style="margin-top:34px;">
+        <h2 style="font-size:1.2rem;color:var(--navy);margin-bottom:14px;">✨ AI Personalized Suggestions For You</h2>
+        <div class="products-grid">
+          {% for rec in recommendations %}
+          <article class="product-card">
+            <div class="product-thumb-wrap" style="height:140px;">
+              <span class="tx-pill" style="background:var(--yellow);color:var(--navy);">{{ rec.recommend_reason }}</span>
+              <img src="{{ rec.image_url }}" alt="{{ rec.name }}" />
+            </div>
+            <div class="product-body">
+              <div class="product-title">{{ rec.name }}</div>
+              <div class="product-meta-row">
+                <span class="product-price">₹{{ "{:,}".format(rec.expected_price|int) }}</span>
+                <span class="cond-badge cond-{{ rec.condition }}">{{ rec.condition }}</span>
+              </div>
+              <a href="{{ url_for('product_detail', product_id=rec._id) }}" class="btn btn-outline" style="width:100%;margin-top:auto;">
+                View Details
+              </a>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

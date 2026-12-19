@@ -1,0 +1,18 @@
+{
+  "model_type": "RandomForestRegressor (Pure-Python Ensemble)",
+  "raw_records": 600,
+  "cleaned_records": 600,
+  "train_records": 480,
+  "test_records": 120,
+  "mae": 865.04,
+  "r2_score": 0.9569,
+  "features": [
+    "category",
+    "brand",
+    "condition",
+    "usage_level",
+    "demand_level",
+    "original_price",
+    "product_age_months"
+  ]
+}

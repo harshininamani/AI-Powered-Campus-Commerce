@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Product | AI Powered Campus Commerce{% endblock %}
+
+{% block content %}
+<div class="page-wrap">
+  <div class="workspace-grid">
+    <!-- Left Dashboard Sidebar matching reference -->
+    <aside class="sidebar-card">
+      <a href="{{ url_for('home') }}" class="sidebar-link"><span>🏠</span> Dashboard</a>
+      <a href="{{ url_for('sell') }}" class="sidebar-link active"><span>➕</span> Upload Product</a>
+      <a href="{{ url_for('my_listings') }}" class="sidebar-link"><span>📦</span> My Listings</a>
+      <a href="{{ url_for('track_orders') }}" class="sidebar-link"><span>🚚</span> My Orders</a>
+      <a href="{{ url_for('reviews') }}" class="sidebar-link"><span>⭐</span> Reviews</a>
+      <a href="{{ url_for('account') }}" class="sidebar-link"><span>⚙️</span> Settings</a>
+    </aside>
+
+    <!-- Main Upload Form + AI Suggested Price -->
+    <section>
+      <h1 style="color:var(--navy);font-size:1.6rem;margin-bottom:18px;">Upload Product</h1>
+
+      <form action="{{ url_for('sell') }}" method="POST" enctype="multipart/form-data">
+        <div class="sell-grid">
+          <div class="panel-card">
+            <div style="display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start;">
+              <!-- Image Upload Box -->
+              <div>
+                <label class="dropzone" for="productImageInput" style="display:block;">
+                  <div id="previewPlaceholder">
+                    <div style="font-size:2.1rem;color:var(--navy);margin-bottom:6px;">☁️</div>
+                    <div style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">Drag & drop image here<br/>or</div>
+                  </div>
+                  <img id="imagePreview" src="" alt="Preview" style="display:none;max-width:100%;max-height:150px;border-radius:10px;margin:0 auto 10px;" />
+                  <span class="btn btn-navy" style="padding:7px 14px;font-size:0.84rem;">Choose File</span>
+                  <input id="productImageInput" type="file" name="image" accept="image/*" style="display:none;" onchange="previewUpload(event)" />
+                </label>
+
+                <button type="submit" class="btn btn-navy" style="width:100%;margin-top:14px;">
+                  List Product
+                </button>
+              </div>
+
+              <!-- Product Fields -->
+              <div>
+                <div class="form-group">
+                  <label for="nameInput">Product Name</label>
+                  <input id="nameInput" type="text" name="name" class="form-control" placeholder="e.g. Data Structures Book" required />
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div class="form-group">
+                    <label for="categoryInput">Category</label>
+                    <select id="categoryInput" name="category" class="form-control" onchange="fetchAiPrice()">
+                      {% for cat in categories %}
+                        <option value="{{ cat }}">{{ cat }}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="conditionInput">Condition</label>
+                    <select id="conditionInput" name="condition" class="form-control" onchange="fetchAiPrice()">
+                      {% for cond in conditions %}
+                        <option value="{{ cond }}">{{ cond }}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div class="form-group">
+                    <label for="ageInput">Product Age (months)</label>
+                    <input id="ageInput" type="number" name="age_months" min="0" value="6" class="form-control" oninput="fetchAiPrice()" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="txTypeInput">Transaction Type</label>
+                    <select id="txTypeInput" name="transaction_type" class="form-control" onchange="fetchAiPrice()">
+                      {% for tx in tx_types %}
+                        <option value="{{ tx }}">{{ tx }}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="descInput">Description</label>
+                  <textarea id="descInput" name="description" rows="3" class="form-control" placeholder="Describe your product..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="priceInput">Original / Expected Price (₹)</label>
+                  <input id="priceInput" type="number" name="expected_price" min="1" value="450" class="form-control" placeholder="Enter price" oninput="fetchAiPrice()" required />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right AI Suggested Price Card matching reference -->
+          <div class="ai-price-card">
+            <div class="ai-price-title">
+              <span style="color:var(--yellow);">★</span> AI Suggested Price
+            </div>
+            <div id="aiPriceDisplay" class="ai-price-value">₹320</div>
+            <div id="aiPriceUnit" style="font-size:0.8rem;font-weight:700;color:var(--blue);margin-bottom:6px;">
+              Estimated fair campus resale price
+            </div>
+            <p id="aiPriceExplanation" class="ai-price-note">
+              Based on market demand and similar listings.
+            </p>
+            <button type="button" class="btn btn-navy" style="width:100%;margin-bottom:8px;" onclick="applyAiPrice()">
+              Use This Price
+            </button>
+            <button type="button" class="btn btn-outline" style="width:100%;font-size:0.82rem;" onclick="fetchAiPrice()">
+              Recalculate AI Price
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let currentSuggestedPrice = 320;
+
+function previewUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = document.getElementById("imagePreview");
+    img.src = e.target.result;
+    img.style.display = "block";
+    document.getElementById("previewPlaceholder").style.display = "none";
+  };
+  reader.readAsDataURL(file);
+}
+
+async function fetchAiPrice() {
+  const payload = {
+    category: document.getElementById("categoryInput").value,
+    condition: document.getElementById("conditionInput").value,
+    age_months: document.getElementById("ageInput").value,
+    expected_price: document.getElementById("priceInput").value,
+    transaction_type: document.getElementById("txTypeInput").value,
+  };
+  try {
+    const res = await fetch("/api/ai-price", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    currentSuggestedPrice = data.suggested_price;
+    document.getElementById("aiPriceDisplay").textContent = `₹${data.suggested_price}`;
+    document.getElementById("aiPriceUnit").textContent = `${data.unit_note} (Range: ₹${data.min_price}–₹${data.max_price})`;
+    document.getElementById("aiPriceExplanation").textContent = data.explanation;
+  } catch (err) {
+    console.error("AI price fetch error:", err);
+  }
+}
+
+function applyAiPrice() {
+  document.getElementById("priceInput").value = currentSuggestedPrice;
+}
+
+document.addEventListener("DOMContentLoaded", fetchAiPrice);
+</script>
+{% endblock %}

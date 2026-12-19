@@ -1,0 +1,36 @@
+{% set hide_navbar = True %}
+{% extends "base.html" %}
+
+{% block title %}Admin Login | AI Powered Campus Commerce{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <div class="panel-card" style="width:100%;max-width:440px;padding:34px;">
+    <div style="text-align:center;margin-bottom:20px;">
+      <div style="font-size:2rem;margin-bottom:6px;">🛡️</div>
+      <h1 style="color:var(--navy);font-size:1.5rem;">Admin Portal Login</h1>
+      <p style="color:var(--muted);font-size:0.88rem;">Authorized Campus Commerce Administrators Only</p>
+    </div>
+
+    <form action="{{ url_for('admin_login') }}" method="POST">
+      <div class="form-group">
+        <label>Administrator Email</label>
+        <input type="email" name="email" class="form-control" placeholder="admin@campus.edu" required />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" class="form-control" placeholder="Enter admin password" required />
+      </div>
+      <button type="submit" class="btn btn-navy" style="width:100%;margin-top:6px;">Sign In to Dashboard</button>
+    </form>
+
+    <div style="margin-top:16px;padding:10px;border-radius:10px;background:#f8fafc;border:1px solid var(--border);font-size:0.8rem;color:var(--muted);">
+      Default Admin: <code>admin@campus.edu</code> / <code>Admin@123</code>
+    </div>
+
+    <div style="text-align:center;margin-top:14px;">
+      <a href="{{ url_for('auth') }}" style="color:var(--blue);font-weight:700;font-size:0.88rem;">← Back to Student Login</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

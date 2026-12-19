@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}AI Trust Analytics & Smart Assistant | AI Powered Campus Commerce{% endblock %}
+
+{% block content %}
+<div class="page-wrap">
+  <div class="browse-header">
+    <div>
+      <h1>AI Trust Analytics & Smart Assistant</h1>
+      <p style="color:var(--muted);font-size:0.92rem;">Seller activity scoring, suspicious listing indicators, and live campus AI chatbot.</p>
+    </div>
+  </div>
+
+  <div class="sell-grid">
+    <!-- Trust Analytics Panel -->
+    <div class="panel-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        <h2 style="font-size:1.2rem;color:var(--navy);">🛡 Seller Trust & Activity Analysis</h2>
+        <span class="cond-badge cond-Good">Prototype Heuristic Rules</span>
+      </div>
+
+      <div class="info-banner" style="margin-bottom:18px;font-size:0.84rem;">
+        <span>ℹ️</span>
+        <span>
+          <strong>Prototype vs. Trained ML Model:</strong> Currently this module uses deterministic prototype rules (verification status, listing count, extreme low-price flags, order cancellation ratio, rating average, and open complaints). In production, this is replaced by a trained ML fraud model (e.g. Isolation Forest / Random Forest) trained on historical fraud labels.
+        </span>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Campus Seller</th>
+            <th>Trust Score</th>
+            <th>Activity & Ratings</th>
+            <th>Suspicious Indicators</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in trust_cards %}
+          <tr>
+            <td>
+              <strong>{{ item.seller.full_name }}</strong><br/>
+              <span style="font-size:0.78rem;color:var(--muted);">{{ item.seller.email }}</span>
+            </td>
+            <td>
+              <span class="cond-badge {{ item.analysis.badge_class }}">{{ item.analysis.trust_score }}/100</span>
+              <div style="font-size:0.76rem;color:var(--muted);margin-top:3px;">{{ item.analysis.tier }}</div>
+            </td>
+            <td style="font-size:0.83rem;">
+              Listings: {{ item.analysis.total_listings }} | Completed: {{ item.analysis.completed_orders }}<br/>
+              Avg Rating: {{ item.analysis.avg_rating }} ({{ item.analysis.review_count }})
+            </td>
+            <td style="font-size:0.82rem;">
+              {% if item.analysis.flags %}
+                <ul style="padding-left:16px;color:#b91c1c;">
+                  {% for flag in item.analysis.flags %}
+                    <li>{{ flag }}</li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <span style="color:#166534;font-weight:600;">✓ No suspicious indicators</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Dedicated Smart Assistant Chatbot -->
+    <div class="panel-card">
+      <h2 style="font-size:1.15rem;color:var(--navy);margin-bottom:10px;">✨ Smart Campus Chatbot</h2>
+      <p style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;">
+        Ask about buying, selling, exchanging, renting, or search live campus listings directly.
+      </p>
+
+      <div id="pageChatMessages" class="chat-messages" style="height:300px;border:1px solid var(--border);border-radius:12px;margin-bottom:12px;">
+        <div class="chat-bubble bot">Hello {{ session.get('user_name', 'Student') }}! Try asking: "Find Data Structures book under 500" or "How does renting work?"</div>
+      </div>
+
+      <form id="pageChatForm" style="display:flex;gap:8px;">
+        <input id="pageChatInput" type="text" class="form-control" placeholder="Type your question..." required />
+        <button type="submit" class="btn btn-navy">Send</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const pageForm = document.getElementById("pageChatForm");
+const pageInput = document.getElementById("pageChatInput");
+const pageMsgs = document.getElementById("pageChatMessages");
+
+pageForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = pageInput.value.trim();
+  if (!msg) return;
+  appendBubble(pageMsgs, msg, "user");
+  pageInput.value = "";
+  try {
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: msg }),
+    });
+    const data = await res.json();
+    appendBubble(pageMsgs, data.reply, "bot");
+  } catch {
+    appendBubble(pageMsgs, "Unable to connect to assistant.", "bot");
+  }
+});
+</script>
+{% endblock %}

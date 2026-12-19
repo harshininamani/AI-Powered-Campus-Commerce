@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Reviews & Ratings | AI Powered Campus Commerce{% endblock %}
+
+{% block content %}
+<div class="page-wrap" style="max-width:980px;">
+  <div class="panel-card">
+    <h1 style="color:var(--navy);font-size:1.6rem;margin-bottom:18px;">Reviews & Ratings</h1>
+
+    <!-- Rating Summary matching reference -->
+    <div class="reviews-summary">
+      <div style="text-align:center;">
+        <div class="big-rating">{{ avg_rating }}</div>
+        <div class="stars">★★★★★</div>
+        <div style="font-size:0.85rem;color:var(--muted);margin-top:4px;">({{ total_reviews }} Reviews)</div>
+      </div>
+
+      <div>
+        {% for row in distribution %}
+        <div class="bar-row">
+          <span>{{ row.star }} ★</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:{{ row.pct }}%;"></div>
+          </div>
+          <span style="text-align:right;color:var(--muted);">{{ row.pct }}%</span>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div>
+        <button type="button" class="btn btn-navy" onclick="document.getElementById('writeReviewBox').style.display='block';">
+          Write a Review
+        </button>
+      </div>
+    </div>
+
+    <!-- Interactive Write a Review Form -->
+    <div id="writeReviewBox" style="display:none;background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:22px;">
+      <h3 style="color:var(--navy);margin-bottom:12px;">Submit Student Feedback</h3>
+      <form action="{{ url_for('reviews') }}" method="POST">
+        <div class="form-group">
+          <label>Select Product / Experience</label>
+          <select name="product_id" class="form-control">
+            <option value="">Campus Commerce Overall Experience</option>
+            {% for p in products %}
+              <option value="{{ p._id }}">{{ p.name }} (Seller: {{ p.seller_name }})</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Star Rating</label>
+          <input type="hidden" name="rating" id="ratingInput" value="5" />
+          <div id="starPicker" style="font-size:1.7rem;cursor:pointer;color:var(--yellow);user-select:none;">
+            <span data-val="1">★</span>
+            <span data-val="2">★</span>
+            <span data-val="3">★</span>
+            <span data-val="4">★</span>
+            <span data-val="5">★</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Review Description</label>
+          <textarea name="comment" rows="3" class="form-control" placeholder="Share your campus buying, selling, renting, or exchange experience..." required></textarea>
+        </div>
+
+        <div style="display:flex;gap:10px;">
+          <button type="submit" class="btn btn-navy">Submit Review</button>
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('writeReviewBox').style.display='none';">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Reviews List -->
+    <div>
+      {% for r in reviews %}
+      <div class="review-item">
+        <div class="review-avatar">{{ r.reviewer_name[0]|upper }}</div>
+        <div style="flex:1;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:var(--navy);">{{ r.reviewer_name }}</strong>
+            <span style="font-size:0.78rem;color:var(--muted);">{{ r.product_name }}</span>
+          </div>
+          <div style="margin:2px 0;">
+            <span class="stars" style="font-size:0.95rem;">{{ '★' * r.rating }}{{ '☆' * (5 - r.rating) }}</span>
+            <span style="font-size:0.78rem;color:var(--muted);margin-left:8px;">{{ r.created_at.strftime('%b %d, %Y') }}</span>
+          </div>
+          <p style="color:#334155;font-size:0.94rem;margin-top:4px;">{{ r.comment }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const stars = document.querySelectorAll("#starPicker span");
+const ratingInput = document.getElementById("ratingInput");
+stars.forEach((star) => {
+  star.addEventListener("click", () => {
+    const val = parseInt(star.dataset.val, 10);
+    ratingInput.value = val;
+    stars.forEach((s, idx) => {
+      s.textContent = idx < val ? "★" : "☆";
+    });
+  });
+});
+</script>
+{% endblock %}

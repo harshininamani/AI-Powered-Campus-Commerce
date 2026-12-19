@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} | AI Powered Campus Commerce{% endblock %}
+
+{% block content %}
+<div class="page-wrap">
+  <div style="margin-bottom:14px;">
+    <a href="{{ url_for('browse') }}" style="color:var(--navy);font-weight:700;font-size:0.9rem;">← Back to Browse Products</a>
+  </div>
+
+  <div class="sell-grid">
+    <!-- Product Details & Transaction Card -->
+    <div class="panel-card">
+      <div style="display:grid;grid-template-columns:280px 1fr;gap:24px;align-items:start;">
+        <div style="background:#f8fafc;border-radius:14px;padding:18px;text-align:center;border:1px solid var(--border);">
+          <img src="{{ product.image_url }}" alt="{{ product.name }}" style="max-width:100%;max-height:240px;object-fit:contain;border-radius:10px;" />
+        </div>
+
+        <div>
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap;">
+            <span class="cond-badge cond-{{ product.condition }}">{{ product.condition }}</span>
+            <span class="badge-step" style="background:var(--navy);color:#fff;padding:3px 10px;border-radius:999px;font-size:0.75rem;font-weight:700;">{{ product.category }}</span>
+            <span class="badge-step" style="background:var(--yellow);color:var(--navy);padding:3px 10px;border-radius:999px;font-size:0.75rem;font-weight:700;">{{ product.transaction_type }}</span>
+          </div>
+
+          <h1 style="color:var(--navy);font-size:1.65rem;margin-bottom:6px;">{{ product.name }}</h1>
+          <div style="font-size:1.6rem;font-weight:800;color:#c2410c;margin-bottom:10px;">
+            ₹{{ "{:,}".format(product.expected_price|int) }}
+            {% if product.transaction_type == 'Rent' %}<span style="font-size:0.9rem;color:var(--muted);">/ week</span>{% endif %}
+            {% if product.ai_suggested_price %}
+              <span style="font-size:0.82rem;color:var(--muted);font-weight:600;margin-left:8px;">(AI Fair Price: ₹{{ product.ai_suggested_price }})</span>
+            {% endif %}
+          </div>
+
+          <p style="color:#334155;margin-bottom:14px;">{{ product.description }}</p>
+
+          <div style="font-size:0.88rem;color:var(--muted);line-height:1.8;margin-bottom:16px;">
+            <div><strong>Seller:</strong> {{ product.seller_name }} ({{ product.seller_college_id or 'Verified Student' }})</div>
+            <div><strong>Item Age:</strong> {{ product.age_months }} month(s)</div>
+            <div><strong>Status:</strong> {{ product.status|title }}</div>
+          </div>
+
+          {% if product.status == 'available' and product.seller_id != session.get('user_id') %}
+          <form action="{{ url_for('create_order', product_id=product._id) }}" method="POST" style="background:#f8fafc;padding:16px;border-radius:12px;border:1px solid var(--border);">
+            <h3 style="font-size:1rem;color:var(--navy);margin-bottom:10px;">Confirm Campus Transaction</h3>
+
+            <div class="form-group">
+              <label>Transaction Action</label>
+              <select name="action_type" id="actionTypeSelect" class="form-control" onchange="toggleTxFields()">
+                <option value="Buy" {% if product.transaction_type == 'Sell' %}selected{% endif %}>Buy Item</option>
+                <option value="Rent" {% if product.transaction_type == 'Rent' %}selected{% endif %}>Rent Item</option>
+                <option value="Exchange" {% if product.transaction_type == 'Exchange' %}selected{% endif %}>Exchange Item</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="rentalDurationWrap" style="{% if product.transaction_type != 'Rent' %}display:none;{% endif %}">
+              <label>Rental Duration</label>
+              <select name="rental_duration" class="form-control">
+                <option value="1 Week">1 Week (1× base rate)</option>
+                <option value="2 Weeks">2 Weeks (2× base rate)</option>
+                <option value="1 Month">1 Month (4× base rate)</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="exchangeOfferWrap" style="{% if product.transaction_type != 'Exchange' %}display:none;{% endif %}">
+              <label>Your Item Offered for Exchange</label>
+              <input type="text" name="exchange_offer" class="form-control" placeholder="e.g. Algorithms Textbook + Lab Coat" />
+            </div>
+
+            <div class="form-group">
+              <label>Simulated Payment / Pickup Mode</label>
+              <select name="payment_method" class="form-control">
+                <option value="Campus Pickup Cash">Campus Pickup — Pay on Inspection</option>
+                <option value="Simulated UPI">Simulated Campus UPI Confirmation</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-navy" style="width:100%;">
+              Confirm {{ 'Rent' if product.transaction_type == 'Rent' else ('Exchange' if product.transaction_type == 'Exchange' else 'Order') }}
+            </button>
+          </form>
+          {% elif product.seller_id == session.get('user_id') %}
+          <div class="info-banner">This is your own listing. Manage it in <a href="{{ url_for('my_listings') }}" style="text-decoration:underline;margin-left:4px;">My Listings</a>.</div>
+          {% else %}
+          <div class="flash error">This item is currently marked as {{ product.status }}.</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Product Reviews -->
+      <div style="margin-top:26px;padding-top:20px;border-top:1px solid var(--border);">
+        <h3 style="color:var(--navy);margin-bottom:10px;">Student Reviews ({{ product_reviews|length }})</h3>
+        {% if product_reviews %}
+          {% for r in product_reviews %}
+            <div class="review-item">
+              <div class="review-avatar">{{ r.reviewer_name[0]|upper }}</div>
+              <div>
+                <div style="font-weight:700;color:var(--navy);">{{ r.reviewer_name }} <span class="stars" style="font-size:0.9rem;">{{ '★' * r.rating }}</span></div>
+                <p style="font-size:0.9rem;color:#334155;">{{ r.comment }}</p>
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <p style="color:var(--muted);font-size:0.9rem;">No reviews on this specific item yet. <a href="{{ url_for('reviews') }}" style="color:var(--blue);font-weight:700;">View all platform reviews</a></p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Right Column: AI Trust Analytics & Report -->
+    <div style="display:flex;flex-direction:column;gap:18px;">
+      <div class="panel-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="color:var(--navy);font-size:1.05rem;">🛡 AI Seller Trust Analytics</h3>
+          <span class="cond-badge {{ trust_report.badge_class }}">{{ trust_report.trust_score }}/100</span>
+        </div>
+        <p style="font-weight:700;font-size:0.9rem;color:var(--navy);margin-bottom:10px;">{{ trust_report.tier }}</p>
+
+        <div style="font-size:0.84rem;color:#334155;line-height:1.7;">
+          <div>• Total Listings: <strong>{{ trust_report.total_listings }}</strong></div>
+          <div>• Completed Orders: <strong>{{ trust_report.completed_orders }}</strong></div>
+          <div>• Average Rating: <strong>{{ trust_report.avg_rating }}</strong></div>
+          <div>• Open Complaints: <strong>{{ trust_report.open_complaints }}</strong></div>
+        </div>
+
+        {% if trust_report.flags %}
+          <div style="margin-top:10px;padding:10px;border-radius:8px;background:#fef2f2;color:#991b1b;font-size:0.8rem;">
+            <strong>Suspicious Indicators:</strong>
+            <ul style="padding-left:16px;margin-top:4px;">
+              {% for flag in trust_report.flags %}
+                <li>{{ flag }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+
+        <p style="margin-top:10px;font-size:0.75rem;color:var(--muted);background:#f8fafc;padding:8px;border-radius:8px;">
+          <strong>Note:</strong> Uses {{ trust_report.engine_type }}. Production systems replace rules with trained ML fraud-detection models.
+        </p>
+      </div>
+
+      <div class="panel-card">
+        <h3 style="color:var(--navy);font-size:1rem;margin-bottom:10px;">🚩 Report Suspicious Listing</h3>
+        <form action="{{ url_for('add_complaint') }}" method="POST">
+          <input type="hidden" name="target_type" value="product" />
+          <input type="hidden" name="target_id" value="{{ product._id }}" />
+          <div class="form-group">
+            <label>Reason</label>
+            <input type="text" name="subject" class="form-control" placeholder="e.g. Misleading description or price" required />
+          </div>
+          <div class="form-group">
+            <label>Details</label>
+            <textarea name="description" class="form-control" rows="2" placeholder="Describe the issue for Admin review..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-outline" style="width:100%;">Submit Report</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function toggleTxFields() {
+  const val = document.getElementById("actionTypeSelect").value;
+  document.getElementById("rentalDurationWrap").style.display = val === "Rent" ? "block" : "none";
+  document.getElementById("exchangeOfferWrap").style.display = val === "Exchange" ? "block" : "none";
+}
+</script>
+{% endblock %}

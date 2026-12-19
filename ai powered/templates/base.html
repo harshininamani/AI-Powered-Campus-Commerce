@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}AI Powered Campus Commerce{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  {% if not hide_navbar %}
+  <header class="navbar">
+    <a href="{{ url_for('home') if session.get('user_id') else url_for('auth') }}" class="brand">
+      <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect x="6" y="13" width="28" height="22" rx="5" fill="#0B2545"/>
+        <path d="M14 13V10C14 6.686 16.686 4 20 4C23.314 4 26 6.686 26 10V13" stroke="#0B2545" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M20 17L29 21.5L20 26L11 21.5L20 17Z" fill="#F5B700"/>
+        <path d="M14.5 23.8V28C14.5 29.6 17 31 20 31C23 31 25.5 29.6 25.5 28V23.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-top">AI POWERED</span>
+        <span class="brand-sub">CAMPUS COMMERCE</span>
+      </div>
+    </a>
+
+    {% if session.get('user_id') and session.get('role') != 'admin' %}
+    <nav class="nav-links">
+      <a href="{{ url_for('home') }}" class="nav-link {% if request.endpoint == 'home' %}active{% endif %}">Home</a>
+      <a href="{{ url_for('browse') }}" class="nav-link {% if request.endpoint in ['browse', 'product_detail'] %}active{% endif %}">Browse</a>
+      <a href="{{ url_for('sell') }}" class="nav-link {% if request.endpoint in ['sell', 'my_listings'] %}active{% endif %}">Sell</a>
+      <a href="{{ url_for('track_orders') }}" class="nav-link {% if request.endpoint == 'track_orders' %}active{% endif %}">Track Order</a>
+
+      <div class="nav-dropdown">
+        <a href="{{ url_for('account') }}" class="nav-link nav-dropdown-trigger {% if request.endpoint in ['account', 'reviews', 'assistant'] %}active{% endif %}">
+          My Account ▾
+        </a>
+        <div class="nav-dropdown-menu">
+          <a href="{{ url_for('account') }}">Profile & Notifications {% if unread_notifications %}<span class="cond-badge cond-Used">{{ unread_notifications }}</span>{% endif %}</a>
+          <a href="{{ url_for('my_listings') }}">My Listings</a>
+          <a href="{{ url_for('reviews') }}">Reviews & Ratings</a>
+          <a href="{{ url_for('assistant') }}">AI Trust & Assistant</a>
+          <a href="{{ url_for('admin_login') }}">Admin Portal</a>
+          <a href="{{ url_for('logout') }}" style="color:#dc2626;">Logout</a>
+        </div>
+      </div>
+
+      <a href="{{ url_for('account') }}" class="avatar-btn" title="{{ session.get('user_name', 'Student') }}">
+        {{ (session.get('user_name', 'S')[0] or 'S')|upper }}
+        {% if unread_notifications %}
+          <span class="notif-dot">{{ unread_notifications }}</span>
+        {% endif %}
+      </a>
+    </nav>
+    {% elif session.get('role') == 'admin' %}
+    <nav class="nav-links">
+      <span class="nav-link active">🛡 Admin Mode</span>
+      <a href="{{ url_for('logout') }}" class="btn btn-outline">Logout</a>
+    </nav>
+    {% endif %}
+  </header>
+  {% endif %}
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-wrap">
+        {% for category, msg in messages %}
+          <div class="flash {{ category }}">
+            <span>{{ msg }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+
+  {% if session.get('user_id') and session.get('role') != 'admin' and not hide_navbar %}
+  <button id="chatWidgetBtn" class="chat-widget-btn" type="button">✨ AI Assistant</button>
+  <div id="chatDrawer" class="chat-drawer" aria-label="Campus AI Smart Assistant">
+    <div class="chat-drawer-head">
+      <span>🎓 Campus AI Assistant</span>
+      <button id="chatCloseBtn" type="button" style="background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer;">✕</button>
+    </div>
+    <div id="floatingChatMessages" class="chat-messages">
+      <div class="chat-bubble bot">Hi {{ session.get('user_name', 'there') }}! Ask me to find campus items (e.g. "find books under 300") or explain buying, renting, and exchanging.</div>
+    </div>
+    <form id="floatingChatForm" class="chat-input-row">
+      <input id="floatingChatInput" class="form-control" type="text" placeholder="Ask something..." required />
+      <button class="btn btn-yellow" type="submit" style="padding:8px 14px;">Send</button>
+    </form>
+  </div>
+  {% endif %}
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

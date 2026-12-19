@@ -1,0 +1,601 @@
+product_id,product_name,category,brand,original_price,product_age_months,condition,usage_level,demand_level,estimated_market_price,selling_price
+PRD-0001,Data Structures & Algorithms,Books,Pearson,910,4,Like New,Light,Medium,710,720
+PRD-0002,Mechanical Keyboard,Electronics,Sony,5740,11,Fair,Light,High,2890,2810
+PRD-0003,Scientific Calculator FX-991EX,Calculators,Texas Instruments,6720,23,Used,Light,High,2210,2160
+PRD-0004,Student Ultrabook i5,Laptops,HP,77750,20,Fair,Moderate,High,30760,32170
+PRD-0005,iPhone Pre-owned,Mobile Phones,Samsung,15080,13,Fair,Moderate,Medium,6390,6460
+PRD-0006,Ergonomic Study Chair,Furniture,Godrej,5490,3,New,Light,Medium,4920,4820
+PRD-0007,Tech Fest Jacket,Clothing,Decathlon,1240,0,New,Light,High,1230,1260
+PRD-0008,Badminton Racket Set,Sports Equipment,SG,1430,18,Fair,Moderate,High,590,580
+PRD-0009,Insulated Water Bottle,Hostel Essentials,Milton,1260,15,Good,Light,High,750,730
+PRD-0010,Operating Systems Textbook,Books,McGraw Hill,1300,18,Fair,Heavy,High,470,460
+PRD-0011,USB-C Hub,Electronics,Sony,2780,2,New,Light,High,2680,2560
+PRD-0012,Graphing Calculator TI-84,Calculators,Texas Instruments,6220,22,Fair,Heavy,High,2090,2040
+PRD-0013,Coding Laptop Ryzen 5,Laptops,Asus,67320,15,Good,Moderate,Medium,34720,34370
+PRD-0014,Android Student Phone,Mobile Phones,OnePlus,42390,12,Fair,Light,Medium,19810,19120
+PRD-0015,Foldable Study Table,Furniture,Godrej,5980,3,New,Light,Medium,5360,5630
+PRD-0016,Tech Fest Jacket,Clothing,Decathlon,500,2,New,Light,Medium,450,440
+PRD-0017,Basketball Size 7,Sports Equipment,Nivia,1900,10,Fair,Heavy,Medium,750,730
+PRD-0018,Extension Board,Hostel Essentials,Philips,2480,2,New,Light,Medium,2260,2260
+PRD-0019,Operating Systems Textbook,Books,McGraw Hill,1120,1,Like New,Moderate,High,900,870
+PRD-0020,USB-C Hub,Electronics,Boat,2860,1,New,Light,Medium,2640,2760
+PRD-0021,Scientific Calculator FX-991EX,Calculators,Sharp,1420,34,Used,Light,High,360,360
+PRD-0022,Coding Laptop Ryzen 5,Laptops,Dell,66580,23,Used,Light,Low,19000,19490
+PRD-0023,Android Student Phone,Mobile Phones,Xiaomi,35150,11,Good,Moderate,Medium,19410,18880
+PRD-0024,Bookshelf Rack,Furniture,Nilkamal,5920,17,Used,Heavy,Medium,1690,1620
+PRD-0025,College Varsity Hoodie,Clothing,Nike,730,2,New,Light,Low,610,590
+PRD-0026,Gym Dumbbell Pair,Sports Equipment,SG,1680,28,Used,Moderate,Medium,430,430
+PRD-0027,Induction Cooktop,Hostel Essentials,Philips,790,3,New,Light,High,750,740
+PRD-0028,Data Structures & Algorithms,Books,Pearson,470,33,Fair,Moderate,Medium,130,120
+PRD-0029,Bluetooth Speaker,Electronics,JBL,5290,14,Fair,Moderate,High,2340,2330
+PRD-0030,Scientific Calculator FX-991EX,Calculators,Sharp,7470,13,Used,Light,High,2960,2970
+PRD-0031,Student Ultrabook i5,Laptops,Lenovo,81380,3,Like New,Moderate,High,63470,61650
+PRD-0032,Budget Dual-SIM Phone,Mobile Phones,Samsung,19790,10,Fair,Moderate,Medium,8820,9070
+PRD-0033,Hostel Bean Bag,Furniture,GreenSoul,4560,31,Used,Heavy,Medium,970,940
+PRD-0034,Engineering Lab Coat,Clothing,CampusWear,2820,11,Used,Heavy,Low,820,780
+PRD-0035,Gym Dumbbell Pair,Sports Equipment,Decathlon,1890,0,New,Light,Medium,1770,1690
+PRD-0036,Electric Kettle 1.5L,Hostel Essentials,Philips,2050,1,New,Light,High,2010,1920
+PRD-0037,Data Structures & Algorithms,Books,Wiley,1000,7,Good,Moderate,High,620,610
+PRD-0038,USB-C Hub,Electronics,Logitech,3490,0,New,Light,High,3460,3630
+PRD-0039,Scientific Calculator FX-991EX,Calculators,Casio,5250,5,Like New,Light,Low,3740,3880
+PRD-0040,Coding Laptop Ryzen 5,Laptops,Dell,50680,8,Like New,Moderate,High,36640,38430
+PRD-0041,5G Campus Smartphone,Mobile Phones,Realme,28620,1,New,Light,Medium,26410,27440
+PRD-0042,Foldable Study Table,Furniture,GreenSoul,3410,16,Used,Heavy,Medium,990,1010
+PRD-0043,Tech Fest Jacket,Clothing,Decathlon,2450,18,Good,Light,Low,1190,1180
+PRD-0044,Basketball Size 7,Sports Equipment,Yonex,630,16,Good,Light,High,370,360
+PRD-0045,Induction Cooktop,Hostel Essentials,Syska,3290,27,Fair,Light,High,1220,1270
+PRD-0046,Operating Systems Textbook,Books,MadeEasy,420,13,Good,Light,High,260,250
+PRD-0047,USB-C Hub,Electronics,Sony,3830,4,Like New,Light,High,3190,3210
+PRD-0048,Financial Calculator,Calculators,Texas Instruments,2790,3,Like New,Moderate,High,2180,2230
+PRD-0049,ThinkPad Refurbished,Laptops,Apple,84580,5,Like New,Light,Medium,65440,62880
+PRD-0050,5G Campus Smartphone,Mobile Phones,Apple,23580,8,Like New,Moderate,Medium,16080,16550
+PRD-0051,Foldable Study Table,Furniture,IKEA,1290,7,Like New,Moderate,Medium,890,850
+PRD-0052,Tech Fest Jacket,Clothing,Puma,3080,22,Used,Heavy,Low,730,730
+PRD-0053,Badminton Racket Set,Sports Equipment,Yonex,2740,5,Like New,Light,Medium,2120,2110
+PRD-0054,Insulated Water Bottle,Hostel Essentials,Pigeon,2880,13,Used,Moderate,Medium,1000,970
+PRD-0055,Data Structures & Algorithms,Books,Wiley,350,35,Used,Heavy,High,70,70
+PRD-0056,Bluetooth Speaker,Electronics,Boat,4430,2,New,Light,High,4270,4340
+PRD-0057,Scientific Calculator FX-991EX,Calculators,HP,5000,14,Good,Moderate,High,2780,2830
+PRD-0058,Coding Laptop Ryzen 5,Laptops,HP,59550,31,Fair,Heavy,Low,14230,14390
+PRD-0059,iPhone Pre-owned,Mobile Phones,Apple,44910,2,New,Light,Medium,40860,40570
+PRD-0060,Bookshelf Rack,Furniture,Godrej,4720,31,Fair,Light,High,1590,1640
+PRD-0061,Engineering Lab Coat,Clothing,CampusWear,1610,31,Used,Heavy,High,360,350
+PRD-0062,Cricket Bat Willow,Sports Equipment,Cosco,2440,3,Like New,Light,Medium,1940,2030
+PRD-0063,Extension Board,Hostel Essentials,Prestige,2260,30,Fair,Heavy,High,640,650
+PRD-0064,GATE CSE Prep Set,Books,Wiley,850,1,Like New,Light,Medium,700,680
+PRD-0065,Mechanical Keyboard,Electronics,Logitech,1310,17,Used,Light,High,480,490
+PRD-0066,Graphing Calculator TI-84,Calculators,Sharp,5870,23,Used,Heavy,High,1580,1530
+PRD-0067,MacBook Air M1,Laptops,Apple,48990,5,Like New,Moderate,High,37090,36250
+PRD-0068,5G Campus Smartphone,Mobile Phones,Xiaomi,24370,9,Good,Moderate,Medium,13900,13320
+PRD-0069,Foldable Study Table,Furniture,IKEA,4240,4,Like New,Light,Medium,3330,3270
+PRD-0070,Formal Blazer,Clothing,Allen Solly,700,7,Like New,Moderate,Low,450,450
+PRD-0071,Badminton Racket Set,Sports Equipment,Decathlon,3720,10,Fair,Moderate,Medium,1660,1640
+PRD-0072,Induction Cooktop,Hostel Essentials,Syska,3460,35,Used,Heavy,Medium,660,660
+PRD-0073,DBMS Reference Book,Books,Wiley,1340,3,New,Light,High,1270,1290
+PRD-0074,Power Bank 20000mAh,Electronics,JBL,4730,1,Like New,Moderate,High,3800,3860
+PRD-0075,Scientific Calculator FX-991EX,Calculators,Sharp,1960,15,Fair,Light,High,920,900
+PRD-0076,MacBook Air M1,Laptops,Dell,54120,18,Fair,Moderate,High,22240,21310
+PRD-0077,5G Campus Smartphone,Mobile Phones,Realme,12410,7,Good,Light,Medium,7920,8040
+PRD-0078,Ergonomic Study Chair,Furniture,IKEA,2730,1,New,Light,Medium,2520,2510
+PRD-0079,College Varsity Hoodie,Clothing,Decathlon,1340,32,Fair,Moderate,Medium,380,370
+PRD-0080,Badminton Racket Set,Sports Equipment,SG,3150,0,New,Light,Low,2710,2730
+PRD-0081,Induction Cooktop,Hostel Essentials,Pigeon,3330,2,Like New,Light,High,2850,2930
+PRD-0082,Engineering Mathematics,Books,Pearson,430,12,Good,Moderate,High,250,240
+PRD-0083,USB-C Hub,Electronics,Sony,4340,13,Fair,Moderate,Low,1690,1710
+PRD-0084,Financial Calculator,Calculators,Texas Instruments,4420,5,Like New,Moderate,High,3350,3460
+PRD-0085,ThinkPad Refurbished,Laptops,Dell,87820,2,Like New,Moderate,Medium,65560,63880
+PRD-0086,Budget Dual-SIM Phone,Mobile Phones,Realme,49000,20,Fair,Light,Medium,19810,19460
+PRD-0087,Hostel Bean Bag,Furniture,IKEA,4010,9,Good,Moderate,Medium,2290,2340
+PRD-0088,Tech Fest Jacket,Clothing,Decathlon,490,16,Used,Light,Low,160,160
+PRD-0089,Cricket Bat Willow,Sports Equipment,Nivia,4620,35,Fair,Light,Medium,1320,1280
+PRD-0090,LED Study Desk Lamp,Hostel Essentials,Milton,3120,21,Used,Moderate,High,990,970
+PRD-0091,Engineering Mathematics,Books,Oxford,1070,18,Fair,Moderate,High,440,420
+PRD-0092,Bluetooth Speaker,Electronics,Boat,1880,34,Used,Heavy,High,390,380
+PRD-0093,Financial Calculator,Calculators,HP,6780,34,Used,Heavy,High,1410,1480
+PRD-0094,Coding Laptop Ryzen 5,Laptops,Dell,46910,6,Good,Moderate,High,29730,29830
+PRD-0095,iPhone Pre-owned,Mobile Phones,Samsung,12570,19,Used,Heavy,Low,3170,3210
+PRD-0096,Hostel Bean Bag,Furniture,Nilkamal,8250,2,New,Light,Medium,7510,7470
+PRD-0097,Engineering Lab Coat,Clothing,CampusWear,1480,13,Fair,Light,Low,630,600
+PRD-0098,Badminton Racket Set,Sports Equipment,SG,1820,19,Used,Light,Low,560,540
+PRD-0099,Induction Cooktop,Hostel Essentials,Syska,2840,17,Used,Heavy,High,860,900
+PRD-0100,DBMS Reference Book,Books,MadeEasy,1230,13,Good,Light,High,750,770
+PRD-0101,Bluetooth Speaker,Electronics,JBL,3070,1,New,Light,High,3000,3020
+PRD-0102,Scientific Calculator FX-991ES,Calculators,Casio,4200,32,Fair,Heavy,High,1130,1080
+PRD-0103,ThinkPad Refurbished,Laptops,Dell,78070,12,Fair,Heavy,High,31600,30860
+PRD-0104,Android Student Phone,Mobile Phones,Apple,16520,17,Used,Heavy,Medium,4710,4600
+PRD-0105,Foldable Study Table,Furniture,Nilkamal,1590,5,Like New,Moderate,Medium,1140,1140
+PRD-0106,Tech Fest Jacket,Clothing,Allen Solly,1560,27,Used,Moderate,Low,380,380
+PRD-0107,Gym Dumbbell Pair,Sports Equipment,Cosco,2650,0,New,Light,Medium,2480,2520
+PRD-0108,Extension Board,Hostel Essentials,Syska,480,13,Good,Light,Medium,280,270
+PRD-0109,Engineering Mathematics,Books,Wiley,920,7,Like New,Moderate,Low,590,590
+PRD-0110,Power Bank 20000mAh,Electronics,Boat,3530,1,New,Light,High,3450,3520
+PRD-0111,Graphing Calculator TI-84,Calculators,Sharp,7080,11,Used,Moderate,High,2680,2610
+PRD-0112,Student Ultrabook i5,Laptops,Apple,65720,3,New,Light,High,62470,60520
+PRD-0113,iPhone Pre-owned,Mobile Phones,Realme,41670,34,Fair,Light,Medium,12260,12320
+PRD-0114,Bookshelf Rack,Furniture,Godrej,8320,13,Fair,Light,Low,3520,3560
+PRD-0115,Engineering Lab Coat,Clothing,Nike,1720,10,Used,Heavy,Low,510,500
+PRD-0116,Badminton Racket Set,Sports Equipment,Nivia,1560,8,Like New,Moderate,High,1130,1100
+PRD-0117,Induction Cooktop,Hostel Essentials,Pigeon,1400,27,Fair,Light,High,520,540
+PRD-0118,Engineering Mathematics,Books,McGraw Hill,490,16,Good,Moderate,High,260,270
+PRD-0119,USB-C Hub,Electronics,Sony,3220,17,Good,Moderate,Medium,1600,1590
+PRD-0120,Financial Calculator,Calculators,HP,3570,34,Used,Heavy,High,740,770
+PRD-0121,Coding Laptop Ryzen 5,Laptops,HP,69470,17,Fair,Moderate,High,29090,29800
+PRD-0122,Budget Dual-SIM Phone,Mobile Phones,Apple,52500,8,Like New,Light,Medium,38790,40600
+PRD-0123,Bookshelf Rack,Furniture,Nilkamal,8260,13,Fair,Heavy,Low,2850,2710
+PRD-0124,Engineering Lab Coat,Clothing,Allen Solly,3130,2,Like New,Moderate,Medium,2340,2290
+PRD-0125,Gym Dumbbell Pair,Sports Equipment,Yonex,3290,22,Used,Moderate,High,1020,1060
+PRD-0126,Induction Cooktop,Hostel Essentials,Syska,550,12,Used,Light,High,220,230
+PRD-0127,Operating Systems Textbook,Books,Pearson,1240,0,New,Light,High,1230,1250
+PRD-0128,Wireless Headphones,Electronics,Sony,3560,2,New,Light,High,3430,3410
+PRD-0129,Scientific Calculator FX-991ES,Calculators,Sharp,5490,3,Like New,Light,High,4640,4810
+PRD-0130,Coding Laptop Ryzen 5,Laptops,Apple,70220,4,Like New,Moderate,High,53960,53740
+PRD-0131,5G Campus Smartphone,Mobile Phones,Apple,27850,15,Used,Light,Medium,10070,9910
+PRD-0132,Bookshelf Rack,Furniture,Godrej,6760,11,Good,Moderate,Medium,3730,3690
+PRD-0133,Formal Blazer,Clothing,CampusWear,1420,28,Fair,Moderate,High,470,490
+PRD-0134,Basketball Size 7,Sports Equipment,Yonex,3840,4,Good,Light,Low,2360,2420
+PRD-0135,Insulated Water Bottle,Hostel Essentials,Philips,2890,7,Good,Light,High,1950,1980
+PRD-0136,Operating Systems Textbook,Books,Pearson,430,16,Good,Moderate,High,230,230
+PRD-0137,Bluetooth Speaker,Electronics,Sony,3320,15,Good,Moderate,High,1810,1740
+PRD-0138,Graphing Calculator TI-84,Calculators,HP,2200,18,Good,Moderate,Low,990,970
+PRD-0139,ThinkPad Refurbished,Laptops,Lenovo,62690,1,New,Light,Medium,57860,56270
+PRD-0140,Budget Dual-SIM Phone,Mobile Phones,Realme,32970,3,New,Light,Medium,29560,29670
+PRD-0141,Hostel Bean Bag,Furniture,GreenSoul,6610,13,Good,Moderate,Medium,3530,3690
+PRD-0142,College Varsity Hoodie,Clothing,Nike,2380,2,New,Light,Low,1990,1930
+PRD-0143,Badminton Racket Set,Sports Equipment,Nivia,3080,13,Fair,Light,Medium,1410,1340
+PRD-0144,Induction Cooktop,Hostel Essentials,Prestige,800,3,Like New,Moderate,High,620,630
+PRD-0145,Engineering Mathematics,Books,Wiley,670,30,Fair,Light,Medium,220,220
+PRD-0146,USB-C Hub,Electronics,Sony,3940,8,Like New,Moderate,Low,2470,2560
+PRD-0147,Scientific Calculator FX-991EX,Calculators,HP,5310,4,Good,Moderate,High,3470,3630
+PRD-0148,MacBook Air M1,Laptops,Lenovo,75440,1,Like New,Light,Medium,61890,60300
+PRD-0149,Android Student Phone,Mobile Phones,Realme,22450,1,New,Light,High,21960,22650
+PRD-0150,Foldable Study Table,Furniture,GreenSoul,7440,1,Like New,Moderate,Medium,5630,5430
+PRD-0151,Engineering Lab Coat,Clothing,Decathlon,1480,2,Like New,Light,Low,1100,1080
+PRD-0152,Cricket Bat Willow,Sports Equipment,Decathlon,3250,1,New,Light,Medium,3000,2890
+PRD-0153,Induction Cooktop,Hostel Essentials,Syska,860,3,New,Light,High,820,810
+PRD-0154,Engineering Mathematics,Books,Pearson,1280,17,Used,Heavy,High,390,400
+PRD-0155,Mechanical Keyboard,Electronics,Boat,4650,0,New,Light,Low,4000,4140
+PRD-0156,Financial Calculator,Calculators,Casio,4870,12,Fair,Light,High,2410,2330
+PRD-0157,Coding Laptop Ryzen 5,Laptops,Dell,72920,27,Used,Heavy,High,17980,18870
+PRD-0158,iPhone Pre-owned,Mobile Phones,Apple,42130,23,Used,Light,Medium,13070,12570
+PRD-0159,Foldable Study Table,Furniture,Godrej,4800,7,Like New,Moderate,Medium,3330,3300
+PRD-0160,College Varsity Hoodie,Clothing,Puma,2200,14,Good,Moderate,Low,1060,1020
+PRD-0161,Gym Dumbbell Pair,Sports Equipment,Yonex,1350,0,New,Light,Medium,1260,1290
+PRD-0162,Insulated Water Bottle,Hostel Essentials,Philips,2680,2,New,Light,High,2580,2560
+PRD-0163,GATE CSE Prep Set,Books,Pearson,940,19,Used,Moderate,High,310,310
+PRD-0164,Bluetooth Speaker,Electronics,Logitech,2740,2,New,Light,Medium,2490,2460
+PRD-0165,Graphing Calculator TI-84,Calculators,Texas Instruments,7460,27,Fair,Heavy,High,2260,2290
+PRD-0166,Student Ultrabook i5,Laptops,Asus,75110,4,Good,Light,High,53150,54540
+PRD-0167,iPhone Pre-owned,Mobile Phones,Xiaomi,9400,3,Like New,Moderate,Medium,6920,7090
+PRD-0168,Ergonomic Study Chair,Furniture,Nilkamal,7210,16,Used,Moderate,Medium,2360,2320
+PRD-0169,Tech Fest Jacket,Clothing,Puma,3400,16,Good,Light,Medium,1870,1810
+PRD-0170,Badminton Racket Set,Sports Equipment,Yonex,2830,31,Fair,Moderate,Medium,830,830
+PRD-0171,Insulated Water Bottle,Hostel Essentials,Philips,3490,13,Used,Moderate,High,1280,1250
+PRD-0172,Engineering Mathematics,Books,Wiley,980,1,New,Light,High,960,970
+PRD-0173,Wireless Headphones,Electronics,JBL,3370,3,Like New,Moderate,High,2630,2530
+PRD-0174,Financial Calculator,Calculators,Sharp,2290,7,Like New,Light,High,1820,1880
+PRD-0175,ThinkPad Refurbished,Laptops,Lenovo,58020,3,New,Light,High,55150,57470
+PRD-0176,iPhone Pre-owned,Mobile Phones,Realme,37130,22,Used,Heavy,High,10190,9980
+PRD-0177,Hostel Bean Bag,Furniture,Nilkamal,3760,8,Like New,Moderate,Medium,2560,2650
+PRD-0178,Engineering Lab Coat,Clothing,Allen Solly,2860,26,Fair,Light,Low,940,920
+PRD-0179,Basketball Size 7,Sports Equipment,SG,3330,2,Like New,Light,High,2850,2760
+PRD-0180,Insulated Water Bottle,Hostel Essentials,Milton,3380,4,Like New,Light,High,2810,2720
+PRD-0181,Engineering Mathematics,Books,McGraw Hill,500,8,Like New,Moderate,Medium,340,350
+PRD-0182,Power Bank 20000mAh,Electronics,Anker,6170,20,Used,Heavy,High,1760,1750
+PRD-0183,Financial Calculator,Calculators,Sharp,6020,16,Good,Moderate,High,3230,3180
+PRD-0184,Student Ultrabook i5,Laptops,Dell,62260,11,Fair,Light,High,31360,30690
+PRD-0185,5G Campus Smartphone,Mobile Phones,Realme,47930,22,Used,Moderate,High,14850,15520
+PRD-0186,Ergonomic Study Chair,Furniture,Godrej,7730,30,Used,Light,Medium,2050,2050
+PRD-0187,Engineering Lab Coat,Clothing,CampusWear,2300,2,New,Light,Low,1930,1850
+PRD-0188,Cricket Bat Willow,Sports Equipment,Yonex,2630,24,Fair,Heavy,High,850,820
+PRD-0189,Insulated Water Bottle,Hostel Essentials,Milton,1990,34,Fair,Moderate,High,570,540
+PRD-0190,DBMS Reference Book,Books,Pearson,1020,3,New,Light,High,970,990
+PRD-0191,Mechanical Keyboard,Electronics,JBL,3630,1,New,Light,Low,3080,3020
+PRD-0192,Financial Calculator,Calculators,Texas Instruments,5720,2,New,Light,High,5520,5600
+PRD-0193,ThinkPad Refurbished,Laptops,HP,75920,12,Used,Heavy,High,25040,25060
+PRD-0194,5G Campus Smartphone,Mobile Phones,Xiaomi,29240,4,Like New,Moderate,Low,19500,19470
+PRD-0195,Foldable Study Table,Furniture,IKEA,2370,2,New,Light,Medium,2160,2070
+PRD-0196,College Varsity Hoodie,Clothing,Puma,3590,14,Used,Heavy,Low,990,960
+PRD-0197,Cricket Bat Willow,Sports Equipment,Nivia,960,21,Fair,Heavy,Medium,310,320
+PRD-0198,Extension Board,Hostel Essentials,Milton,3480,17,Fair,Heavy,High,1290,1350
+PRD-0199,GATE CSE Prep Set,Books,McGraw Hill,1100,24,Used,Moderate,Medium,310,320
+PRD-0200,Mechanical Keyboard,Electronics,Anker,4330,4,Like New,Light,Medium,3400,3250
+PRD-0201,Financial Calculator,Calculators,HP,5390,0,New,Light,High,5350,5490
+PRD-0202,ThinkPad Refurbished,Laptops,Apple,65640,7,Like New,Light,Low,45320,44060
+PRD-0203,Budget Dual-SIM Phone,Mobile Phones,Xiaomi,10750,11,Fair,Moderate,High,5000,4870
+PRD-0204,Ergonomic Study Chair,Furniture,GreenSoul,2940,2,New,Light,Low,2460,2540
+PRD-0205,Tech Fest Jacket,Clothing,Nike,1010,2,New,Light,Low,850,850
+PRD-0206,Cricket Bat Willow,Sports Equipment,Nivia,4270,10,Used,Light,Medium,1680,1630
+PRD-0207,LED Study Desk Lamp,Hostel Essentials,Syska,3380,26,Used,Moderate,High,960,940
+PRD-0208,DBMS Reference Book,Books,Pearson,450,7,Like New,Moderate,High,330,340
+PRD-0209,Power Bank 20000mAh,Electronics,Anker,5290,1,New,Light,Medium,4880,4780
+PRD-0210,Scientific Calculator FX-991EX,Calculators,HP,2820,23,Used,Light,High,930,890
+PRD-0211,ThinkPad Refurbished,Laptops,Lenovo,66480,26,Used,Heavy,High,16760,16580
+PRD-0212,Budget Dual-SIM Phone,Mobile Phones,Samsung,50660,21,Fair,Moderate,Medium,18540,18280
+PRD-0213,Ergonomic Study Chair,Furniture,GreenSoul,3080,2,New,Light,Medium,2800,2760
+PRD-0214,Tech Fest Jacket,Clothing,Nike,3640,32,Fair,Moderate,High,1100,1130
+PRD-0215,Badminton Racket Set,Sports Equipment,Nivia,900,7,Good,Light,Medium,570,590
+PRD-0216,Insulated Water Bottle,Hostel Essentials,Milton,2510,36,Fair,Heavy,High,610,580
+PRD-0217,Operating Systems Textbook,Books,Oxford,1080,2,New,Light,High,1040,1070
+PRD-0218,Power Bank 20000mAh,Electronics,Logitech,4500,20,Fair,Light,High,1930,1930
+PRD-0219,Graphing Calculator TI-84,Calculators,Casio,6810,12,Fair,Moderate,High,3110,3210
+PRD-0220,ThinkPad Refurbished,Laptops,Dell,38720,2,New,Light,High,37340,36620
+PRD-0221,Budget Dual-SIM Phone,Mobile Phones,OnePlus,54200,21,Fair,Moderate,Medium,19840,20570
+PRD-0222,Bookshelf Rack,Furniture,Generic,4660,14,Good,Light,Medium,2650,2690
+PRD-0223,Tech Fest Jacket,Clothing,Decathlon,3730,1,Like New,Light,Medium,3060,3110
+PRD-0224,Gym Dumbbell Pair,Sports Equipment,Yonex,1630,1,New,Light,Medium,1500,1480
+PRD-0225,Induction Cooktop,Hostel Essentials,Syska,530,14,Used,Heavy,High,170,170
+PRD-0226,GATE CSE Prep Set,Books,Pearson,630,21,Used,Moderate,High,200,200
+PRD-0227,Wireless Headphones,Electronics,Sony,2420,26,Fair,Moderate,Low,730,700
+PRD-0228,Graphing Calculator TI-84,Calculators,Sharp,2610,19,Used,Heavy,Low,660,660
+PRD-0229,Student Ultrabook i5,Laptops,HP,87890,3,New,Light,High,83540,85320
+PRD-0230,5G Campus Smartphone,Mobile Phones,Xiaomi,52770,15,Good,Light,High,31250,30590
+PRD-0231,Bookshelf Rack,Furniture,IKEA,6930,6,Like New,Light,Medium,5280,5120
+PRD-0232,Engineering Lab Coat,Clothing,Nike,3690,10,Fair,Moderate,High,1740,1720
+PRD-0233,Cricket Bat Willow,Sports Equipment,Decathlon,1310,2,New,Light,Medium,1190,1220
+PRD-0234,Induction Cooktop,Hostel Essentials,Syska,2080,36,Fair,Heavy,High,500,520
+PRD-0235,Data Structures & Algorithms,Books,Wiley,1300,21,Used,Light,Medium,420,430
+PRD-0236,Mechanical Keyboard,Electronics,JBL,1960,26,Fair,Light,Medium,700,700
+PRD-0237,Graphing Calculator TI-84,Calculators,Texas Instruments,2180,18,Good,Light,High,1220,1270
+PRD-0238,ThinkPad Refurbished,Laptops,Lenovo,48420,5,Like New,Light,High,39710,40160
+PRD-0239,5G Campus Smartphone,Mobile Phones,Realme,51010,3,Like New,Light,High,43100,44050
+PRD-0240,Bookshelf Rack,Furniture,Generic,1440,0,New,Light,Medium,1350,1370
+PRD-0241,Tech Fest Jacket,Clothing,Nike,3590,23,Used,Heavy,High,960,960
+PRD-0242,Basketball Size 7,Sports Equipment,Cosco,4560,7,Like New,Moderate,Medium,3160,3220
+PRD-0243,LED Study Desk Lamp,Hostel Essentials,Pigeon,2100,24,Fair,Light,High,830,800
+PRD-0244,DBMS Reference Book,Books,Oxford,1170,6,Like New,Light,High,950,950
+PRD-0245,USB-C Hub,Electronics,Logitech,2930,2,Like New,Light,High,2510,2480
+PRD-0246,Financial Calculator,Calculators,Texas Instruments,2160,18,Good,Moderate,High,1120,1080
+PRD-0247,MacBook Air M1,Laptops,Apple,52220,10,Fair,Light,Low,23200,23210
+PRD-0248,Android Student Phone,Mobile Phones,OnePlus,47230,4,Good,Light,Medium,31530,31840
+PRD-0249,Hostel Bean Bag,Furniture,GreenSoul,5500,0,New,Light,Medium,5150,5350
+PRD-0250,Tech Fest Jacket,Clothing,Allen Solly,1950,3,New,Light,Low,1610,1620
+PRD-0251,Basketball Size 7,Sports Equipment,Decathlon,2960,3,New,Light,High,2810,2880
+PRD-0252,Insulated Water Bottle,Hostel Essentials,Syska,3190,13,Used,Light,Low,1100,1090
+PRD-0253,DBMS Reference Book,Books,MadeEasy,1100,4,Like New,Moderate,High,850,810
+PRD-0254,Bluetooth Speaker,Electronics,Boat,4780,24,Used,Light,High,1540,1540
+PRD-0255,Graphing Calculator TI-84,Calculators,HP,2180,29,Fair,Heavy,Medium,590,600
+PRD-0256,MacBook Air M1,Laptops,Asus,51650,36,Fair,Light,High,15250,15520
+PRD-0257,Budget Dual-SIM Phone,Mobile Phones,Realme,29160,3,New,Light,Medium,26150,26560
+PRD-0258,Foldable Study Table,Furniture,Nilkamal,5880,15,Fair,Heavy,High,2260,2290
+PRD-0259,Formal Blazer,Clothing,Nike,3240,1,Like New,Light,Low,2450,2440
+PRD-0260,Gym Dumbbell Pair,Sports Equipment,SG,3980,7,Like New,Moderate,Medium,2760,2830
+PRD-0261,Electric Kettle 1.5L,Hostel Essentials,Philips,2520,6,Like New,Moderate,High,1880,1840
+PRD-0262,Operating Systems Textbook,Books,Wiley,1050,21,Used,Heavy,Medium,280,290
+PRD-0263,USB-C Hub,Electronics,Anker,4870,4,Like New,Moderate,High,3740,3640
+PRD-0264,Graphing Calculator TI-84,Calculators,HP,6620,8,Like New,Moderate,High,4790,4820
+PRD-0265,ThinkPad Refurbished,Laptops,Dell,39990,31,Used,Heavy,High,8970,9400
+PRD-0266,iPhone Pre-owned,Mobile Phones,OnePlus,28040,2,New,Light,Low,23470,22480
+PRD-0267,Hostel Bean Bag,Furniture,GreenSoul,7220,16,Fair,Light,Medium,3150,3080
+PRD-0268,Tech Fest Jacket,Clothing,Nike,900,33,Used,Heavy,Low,170,160
+PRD-0269,Cricket Bat Willow,Sports Equipment,SG,1030,3,New,Light,Medium,920,920
+PRD-0270,LED Study Desk Lamp,Hostel Essentials,Prestige,2650,7,Like New,Moderate,High,1950,1890
+PRD-0271,DBMS Reference Book,Books,Oxford,930,0,New,Light,High,920,900
+PRD-0272,Wireless Headphones,Electronics,JBL,4320,1,Like New,Moderate,Medium,3270,3170
+PRD-0273,Graphing Calculator TI-84,Calculators,Casio,920,13,Good,Light,Low,490,480
+PRD-0274,MacBook Air M1,Laptops,Asus,66360,14,Fair,Heavy,High,25960,25160
+PRD-0275,5G Campus Smartphone,Mobile Phones,Xiaomi,19650,30,Fair,Moderate,Medium,5910,5620
+PRD-0276,Bookshelf Rack,Furniture,GreenSoul,5750,3,Like New,Moderate,Medium,4230,4240
+PRD-0277,College Varsity Hoodie,Clothing,Allen Solly,3190,1,New,Light,Low,2710,2700
+PRD-0278,Cricket Bat Willow,Sports Equipment,Yonex,2740,17,Fair,Moderate,Medium,1080,1130
+PRD-0279,Insulated Water Bottle,Hostel Essentials,Syska,3360,10,Used,Moderate,High,1290,1310
+PRD-0280,Data Structures & Algorithms,Books,Pearson,1300,6,Good,Moderate,High,820,850
+PRD-0281,USB-C Hub,Electronics,Sony,6130,9,Good,Light,High,4020,3870
+PRD-0282,Scientific Calculator FX-991ES,Calculators,Sharp,6980,21,Used,Moderate,Medium,2080,2170
+PRD-0283,Coding Laptop Ryzen 5,Laptops,HP,76590,35,Used,Light,High,18950,19000
+PRD-0284,iPhone Pre-owned,Mobile Phones,Samsung,45970,0,New,Light,Medium,43030,44760
+PRD-0285,Foldable Study Table,Furniture,Generic,5500,3,Like New,Moderate,Medium,4050,4030
+PRD-0286,Engineering Lab Coat,Clothing,Decathlon,2450,3,New,Light,Medium,2200,2190
+PRD-0287,Gym Dumbbell Pair,Sports Equipment,Nivia,1070,24,Used,Heavy,Medium,270,280
+PRD-0288,Induction Cooktop,Hostel Essentials,Milton,410,2,Like New,Light,High,350,360
+PRD-0289,Engineering Mathematics,Books,Pearson,490,11,Fair,Moderate,High,230,240
+PRD-0290,Power Bank 20000mAh,Electronics,Boat,4030,22,Fair,Moderate,High,1530,1600
+PRD-0291,Scientific Calculator FX-991ES,Calculators,HP,1820,7,Like New,Light,Medium,1370,1330
+PRD-0292,Student Ultrabook i5,Laptops,Lenovo,51550,31,Fair,Heavy,High,14200,14250
+PRD-0293,Android Student Phone,Mobile Phones,OnePlus,39190,6,Good,Moderate,Medium,23430,24310
+PRD-0294,Ergonomic Study Chair,Furniture,Nilkamal,7730,29,Fair,Light,Medium,2580,2470
+PRD-0295,College Varsity Hoodie,Clothing,Allen Solly,2900,1,New,Light,Medium,2680,2650
+PRD-0296,Cricket Bat Willow,Sports Equipment,Decathlon,2380,1,New,Light,High,2330,2280
+PRD-0297,Extension Board,Hostel Essentials,Milton,2760,34,Used,Heavy,Medium,540,530
+PRD-0298,Operating Systems Textbook,Books,MadeEasy,800,19,Fair,Moderate,High,320,330
+PRD-0299,Bluetooth Speaker,Electronics,Logitech,5450,11,Fair,Moderate,Low,2200,2240
+PRD-0300,Graphing Calculator TI-84,Calculators,Sharp,4190,5,Like New,Moderate,High,3170,3180
+PRD-0301,Coding Laptop Ryzen 5,Laptops,HP,51710,8,Like New,Light,High,40500,42390
+PRD-0302,Android Student Phone,Mobile Phones,Apple,24920,7,Good,Moderate,High,15550,16210
+PRD-0303,Bookshelf Rack,Furniture,Nilkamal,5490,1,Like New,Moderate,Medium,4160,4200
+PRD-0304,College Varsity Hoodie,Clothing,CampusWear,1220,33,Used,Heavy,High,260,260
+PRD-0305,Basketball Size 7,Sports Equipment,Cosco,720,4,Like New,Light,Medium,570,580
+PRD-0306,LED Study Desk Lamp,Hostel Essentials,Syska,3280,7,Like New,Light,High,2610,2680
+PRD-0307,GATE CSE Prep Set,Books,Wiley,1080,8,Good,Moderate,High,660,660
+PRD-0308,Wireless Headphones,Electronics,Logitech,3520,6,Like New,Moderate,High,2620,2640
+PRD-0309,Scientific Calculator FX-991ES,Calculators,Texas Instruments,980,12,Good,Moderate,High,560,540
+PRD-0310,Coding Laptop Ryzen 5,Laptops,Apple,69340,8,Like New,Moderate,High,50130,51740
+PRD-0311,Budget Dual-SIM Phone,Mobile Phones,Apple,20020,6,Good,Light,Medium,12970,12950
+PRD-0312,Ergonomic Study Chair,Furniture,Generic,1380,0,New,Light,Medium,1290,1280
+PRD-0313,Engineering Lab Coat,Clothing,CampusWear,3350,1,Like New,Light,High,2910,2870
+PRD-0314,Gym Dumbbell Pair,Sports Equipment,Nivia,730,3,New,Light,Medium,650,650
+PRD-0315,Insulated Water Bottle,Hostel Essentials,Syska,1570,3,New,Light,Medium,1410,1470
+PRD-0316,Data Structures & Algorithms,Books,Pearson,650,4,Like New,Moderate,Medium,470,460
+PRD-0317,Power Bank 20000mAh,Electronics,Sony,3960,24,Fair,Heavy,High,1280,1310
+PRD-0318,Graphing Calculator TI-84,Calculators,Casio,6200,0,New,Light,High,6150,6070
+PRD-0319,MacBook Air M1,Laptops,Lenovo,73730,1,New,Light,High,72130,74620
+PRD-0320,iPhone Pre-owned,Mobile Phones,Realme,15250,11,Used,Light,Medium,5900,6120
+PRD-0321,Hostel Bean Bag,Furniture,GreenSoul,1480,2,New,Light,Medium,1350,1360
+PRD-0322,College Varsity Hoodie,Clothing,Nike,1740,1,New,Light,High,1700,1740
+PRD-0323,Gym Dumbbell Pair,Sports Equipment,Yonex,3050,4,Like New,Moderate,High,2340,2350
+PRD-0324,Induction Cooktop,Hostel Essentials,Philips,3220,2,New,Light,High,3110,3090
+PRD-0325,Data Structures & Algorithms,Books,Oxford,1160,4,Good,Moderate,Medium,710,710
+PRD-0326,Bluetooth Speaker,Electronics,Boat,5430,23,Fair,Light,High,2190,2230
+PRD-0327,Scientific Calculator FX-991EX,Calculators,HP,7390,2,Like New,Light,High,6330,6250
+PRD-0328,Coding Laptop Ryzen 5,Laptops,Apple,52750,5,Good,Light,High,36780,36070
+PRD-0329,iPhone Pre-owned,Mobile Phones,Xiaomi,15700,2,Like New,Light,Medium,12700,12770
+PRD-0330,Hostel Bean Bag,Furniture,Nilkamal,1320,2,New,Light,High,1270,1280
+PRD-0331,Tech Fest Jacket,Clothing,Allen Solly,500,10,Good,Moderate,Medium,280,290
+PRD-0332,Cricket Bat Willow,Sports Equipment,Decathlon,1990,15,Fair,Light,Medium,880,860
+PRD-0333,LED Study Desk Lamp,Hostel Essentials,Prestige,1080,18,Fair,Moderate,High,440,450
+PRD-0334,DBMS Reference Book,Books,Oxford,860,29,Fair,Heavy,High,250,240
+PRD-0335,USB-C Hub,Electronics,Sony,4140,17,Good,Moderate,Medium,2060,2020
+PRD-0336,Graphing Calculator TI-84,Calculators,Sharp,6180,14,Used,Moderate,High,2220,2320
+PRD-0337,Coding Laptop Ryzen 5,Laptops,Apple,52590,7,Like New,Moderate,High,38620,39370
+PRD-0338,Budget Dual-SIM Phone,Mobile Phones,Realme,24890,10,Good,Moderate,Medium,13970,13820
+PRD-0339,Ergonomic Study Chair,Furniture,Generic,2740,27,Used,Light,High,830,830
+PRD-0340,Formal Blazer,Clothing,Nike,2240,17,Good,Light,Medium,1210,1250
+PRD-0341,Gym Dumbbell Pair,Sports Equipment,Nivia,1740,7,Good,Moderate,High,1090,1110
+PRD-0342,Induction Cooktop,Hostel Essentials,Prestige,2240,25,Used,Heavy,High,580,580
+PRD-0343,GATE CSE Prep Set,Books,MadeEasy,420,15,Good,Light,High,250,240
+PRD-0344,USB-C Hub,Electronics,JBL,6200,11,Used,Heavy,Low,1800,1830
+PRD-0345,Financial Calculator,Calculators,HP,7370,13,Fair,Light,High,3590,3490
+PRD-0346,Coding Laptop Ryzen 5,Laptops,Apple,56520,24,Fair,Heavy,High,18260,18260
+PRD-0347,iPhone Pre-owned,Mobile Phones,Samsung,40640,2,New,Light,Medium,36970,38680
+PRD-0348,Ergonomic Study Chair,Furniture,IKEA,3950,9,Good,Moderate,Medium,2250,2250
+PRD-0349,Tech Fest Jacket,Clothing,Allen Solly,850,33,Fair,Heavy,Low,190,180
+PRD-0350,Badminton Racket Set,Sports Equipment,Yonex,780,14,Good,Light,High,470,450
+PRD-0351,LED Study Desk Lamp,Hostel Essentials,Syska,1110,15,Used,Moderate,High,390,410
+PRD-0352,Operating Systems Textbook,Books,Wiley,730,7,Like New,Moderate,High,540,550
+PRD-0353,Bluetooth Speaker,Electronics,Logitech,5750,22,Fair,Light,Medium,2230,2160
+PRD-0354,Scientific Calculator FX-991EX,Calculators,Casio,7400,15,Used,Moderate,High,2620,2610
+PRD-0355,ThinkPad Refurbished,Laptops,Apple,66580,13,Good,Moderate,High,37690,38020
+PRD-0356,iPhone Pre-owned,Mobile Phones,Xiaomi,39010,15,Used,Heavy,Medium,11530,11300
+PRD-0357,Ergonomic Study Chair,Furniture,IKEA,3660,1,New,Light,Medium,3380,3270
+PRD-0358,Engineering Lab Coat,Clothing,Decathlon,2040,29,Fair,Light,High,720,710
+PRD-0359,Gym Dumbbell Pair,Sports Equipment,Decathlon,2020,15,Used,Moderate,Medium,670,650
+PRD-0360,Induction Cooktop,Hostel Essentials,Syska,620,4,Good,Moderate,High,400,410
+PRD-0361,Engineering Mathematics,Books,MadeEasy,1360,31,Fair,Moderate,High,420,430
+PRD-0362,Power Bank 20000mAh,Electronics,JBL,1580,10,Used,Light,High,660,650
+PRD-0363,Graphing Calculator TI-84,Calculators,Texas Instruments,7240,28,Fair,Heavy,Medium,2020,2020
+PRD-0364,Student Ultrabook i5,Laptops,Asus,39480,16,Good,Moderate,High,21200,21740
+PRD-0365,Budget Dual-SIM Phone,Mobile Phones,Realme,23320,13,Fair,Heavy,Medium,8760,8980
+PRD-0366,Bookshelf Rack,Furniture,Nilkamal,4780,9,Good,Light,Medium,2950,3100
+PRD-0367,Engineering Lab Coat,Clothing,Nike,3770,32,Used,Moderate,Medium,880,890
+PRD-0368,Gym Dumbbell Pair,Sports Equipment,SG,1740,4,Like New,Light,High,1450,1450
+PRD-0369,Extension Board,Hostel Essentials,Syska,1090,15,Good,Moderate,High,600,590
+PRD-0370,Engineering Mathematics,Books,Pearson,630,11,Fair,Moderate,Medium,280,270
+PRD-0371,Bluetooth Speaker,Electronics,JBL,2100,17,Good,Light,Medium,1130,1150
+PRD-0372,Financial Calculator,Calculators,Texas Instruments,5580,14,Good,Moderate,High,3100,2970
+PRD-0373,Student Ultrabook i5,Laptops,Apple,65790,15,Good,Moderate,High,35960,35920
+PRD-0374,5G Campus Smartphone,Mobile Phones,Samsung,56900,30,Fair,Heavy,High,16060,16620
+PRD-0375,Hostel Bean Bag,Furniture,IKEA,4620,8,Like New,Moderate,Medium,3150,3080
+PRD-0376,Engineering Lab Coat,Clothing,Decathlon,2440,18,Good,Light,Low,1190,1210
+PRD-0377,Gym Dumbbell Pair,Sports Equipment,Yonex,1620,8,Like New,Moderate,Medium,1100,1150
+PRD-0378,LED Study Desk Lamp,Hostel Essentials,Philips,3060,6,Good,Moderate,High,1940,1910
+PRD-0379,Data Structures & Algorithms,Books,Oxford,690,3,New,Light,High,660,670
+PRD-0380,Bluetooth Speaker,Electronics,Logitech,6270,0,New,Light,High,6220,6210
+PRD-0381,Scientific Calculator FX-991ES,Calculators,Texas Instruments,5100,10,Fair,Light,High,2610,2690
+PRD-0382,MacBook Air M1,Laptops,HP,63310,1,New,Light,High,61930,63360
+PRD-0383,5G Campus Smartphone,Mobile Phones,Samsung,29540,18,Good,Moderate,Medium,14420,14810
+PRD-0384,Foldable Study Table,Furniture,IKEA,1660,28,Used,Light,High,490,470
+PRD-0385,Tech Fest Jacket,Clothing,Nike,3020,7,Like New,Moderate,Medium,2090,2000
+PRD-0386,Badminton Racket Set,Sports Equipment,SG,1610,33,Used,Moderate,Medium,370,370
+PRD-0387,LED Study Desk Lamp,Hostel Essentials,Philips,1530,1,New,Light,High,1500,1520
+PRD-0388,Engineering Mathematics,Books,Oxford,400,7,Good,Light,Medium,260,250
+PRD-0389,Wireless Headphones,Electronics,JBL,4950,13,Fair,Light,High,2410,2430
+PRD-0390,Scientific Calculator FX-991EX,Calculators,HP,3440,7,Like New,Moderate,High,2530,2580
+PRD-0391,MacBook Air M1,Laptops,Lenovo,33090,12,Used,Light,High,13350,12740
+PRD-0392,5G Campus Smartphone,Mobile Phones,Apple,42200,14,Good,Moderate,Medium,22150,21930
+PRD-0393,Foldable Study Table,Furniture,GreenSoul,1780,5,Good,Light,Low,1080,1040
+PRD-0394,Tech Fest Jacket,Clothing,Allen Solly,2850,2,New,Light,High,2750,2810
+PRD-0395,Cricket Bat Willow,Sports Equipment,Yonex,2600,3,New,Light,Medium,2330,2360
+PRD-0396,Electric Kettle 1.5L,Hostel Essentials,Milton,3130,2,Like New,Light,Medium,2530,2580
+PRD-0397,Operating Systems Textbook,Books,Wiley,1060,26,Used,Heavy,High,270,270
+PRD-0398,USB-C Hub,Electronics,Sony,1140,16,Good,Moderate,High,610,580
+PRD-0399,Scientific Calculator FX-991EX,Calculators,Sharp,4580,21,Used,Light,High,1570,1580
+PRD-0400,ThinkPad Refurbished,Laptops,HP,48720,0,New,Light,High,48340,48380
+PRD-0401,5G Campus Smartphone,Mobile Phones,Samsung,25030,3,New,Light,Medium,22440,23380
+PRD-0402,Foldable Study Table,Furniture,Nilkamal,5630,17,Fair,Moderate,Medium,2220,2310
+PRD-0403,Tech Fest Jacket,Clothing,Puma,770,21,Used,Light,High,260,270
+PRD-0404,Cricket Bat Willow,Sports Equipment,SG,980,12,Fair,Moderate,Medium,420,430
+PRD-0405,Insulated Water Bottle,Hostel Essentials,Milton,750,24,Used,Light,High,240,230
+PRD-0406,DBMS Reference Book,Books,MadeEasy,850,21,Fair,Heavy,Low,250,260
+PRD-0407,Bluetooth Speaker,Electronics,Anker,2910,1,Like New,Moderate,High,2340,2350
+PRD-0408,Scientific Calculator FX-991EX,Calculators,HP,860,33,Fair,Heavy,High,230,220
+PRD-0409,Coding Laptop Ryzen 5,Laptops,Apple,64240,1,New,Light,Medium,59290,56880
+PRD-0410,Android Student Phone,Mobile Phones,Realme,36070,11,Good,Light,High,22880,22890
+PRD-0411,Hostel Bean Bag,Furniture,Nilkamal,5950,11,Used,Moderate,High,2250,2170
+PRD-0412,Tech Fest Jacket,Clothing,Puma,1740,32,Fair,Heavy,Low,410,410
+PRD-0413,Cricket Bat Willow,Sports Equipment,Yonex,2260,2,Like New,Light,Medium,1830,1820
+PRD-0414,Insulated Water Bottle,Hostel Essentials,Pigeon,890,21,Used,Light,High,300,300
+PRD-0415,Data Structures & Algorithms,Books,Pearson,670,17,Good,Light,High,380,390
+PRD-0416,Bluetooth Speaker,Electronics,Sony,2930,10,Good,Light,High,1890,1840
+PRD-0417,Scientific Calculator FX-991ES,Calculators,Casio,4160,27,Fair,Heavy,High,1260,1210
+PRD-0418,Student Ultrabook i5,Laptops,HP,39960,0,New,Light,Medium,37400,39200
+PRD-0419,Android Student Phone,Mobile Phones,OnePlus,35250,14,Good,Light,High,21250,20740
+PRD-0420,Ergonomic Study Chair,Furniture,Nilkamal,1630,8,Like New,Light,Medium,1200,1240
+PRD-0421,Tech Fest Jacket,Clothing,CampusWear,620,11,Fair,Light,Low,270,270
+PRD-0422,Gym Dumbbell Pair,Sports Equipment,Nivia,840,31,Fair,Moderate,Medium,250,240
+PRD-0423,LED Study Desk Lamp,Hostel Essentials,Milton,1550,14,Fair,Light,High,740,750
+PRD-0424,DBMS Reference Book,Books,Wiley,1190,25,Used,Light,High,380,380
+PRD-0425,Power Bank 20000mAh,Electronics,JBL,6160,17,Used,Heavy,Low,1620,1630
+PRD-0426,Scientific Calculator FX-991EX,Calculators,Sharp,7260,11,Good,Moderate,High,4250,4280
+PRD-0427,ThinkPad Refurbished,Laptops,Apple,49720,1,Like New,Moderate,High,39910,38030
+PRD-0428,iPhone Pre-owned,Mobile Phones,Samsung,39910,21,Used,Heavy,Low,9690,10150
+PRD-0429,Ergonomic Study Chair,Furniture,IKEA,6480,5,Like New,Light,Medium,5010,5230
+PRD-0430,Formal Blazer,Clothing,Puma,1160,4,Like New,Moderate,Medium,840,860
+PRD-0431,Badminton Racket Set,Sports Equipment,Cosco,1760,16,Used,Moderate,High,610,590
+PRD-0432,Electric Kettle 1.5L,Hostel Essentials,Prestige,630,4,Like New,Light,High,520,490
+PRD-0433,Engineering Mathematics,Books,McGraw Hill,620,15,Good,Light,Low,320,330
+PRD-0434,USB-C Hub,Electronics,Sony,1080,3,Like New,Light,Medium,860,890
+PRD-0435,Scientific Calculator FX-991EX,Calculators,HP,6620,28,Fair,Light,High,2400,2360
+PRD-0436,Coding Laptop Ryzen 5,Laptops,Apple,83890,30,Fair,Moderate,High,26740,27990
+PRD-0437,iPhone Pre-owned,Mobile Phones,OnePlus,52620,36,Used,Light,Medium,11940,12220
+PRD-0438,Bookshelf Rack,Furniture,IKEA,2560,3,New,Light,Medium,2300,2360
+PRD-0439,College Varsity Hoodie,Clothing,Nike,2920,18,Good,Light,High,1640,1580
+PRD-0440,Gym Dumbbell Pair,Sports Equipment,SG,3310,1,New,Light,Medium,3050,2990
+PRD-0441,Electric Kettle 1.5L,Hostel Essentials,Milton,2230,2,New,Light,High,2150,2190
+PRD-0442,DBMS Reference Book,Books,Oxford,570,0,New,Light,High,570,580
+PRD-0443,Bluetooth Speaker,Electronics,Logitech,4940,21,Fair,Heavy,High,1700,1760
+PRD-0444,Scientific Calculator FX-991ES,Calculators,Texas Instruments,4550,0,New,Light,High,4510,4430
+PRD-0445,Student Ultrabook i5,Laptops,Lenovo,54400,7,Like New,Light,Medium,40830,41020
+PRD-0446,5G Campus Smartphone,Mobile Phones,Xiaomi,47930,25,Used,Heavy,Medium,11650,12170
+PRD-0447,Foldable Study Table,Furniture,Generic,8390,15,Fair,Light,Medium,3720,3610
+PRD-0448,Engineering Lab Coat,Clothing,Allen Solly,3300,33,Used,Heavy,High,700,710
+PRD-0449,Basketball Size 7,Sports Equipment,SG,1380,3,New,Light,High,1310,1350
+PRD-0450,LED Study Desk Lamp,Hostel Essentials,Prestige,1880,3,New,Light,High,1790,1850
+PRD-0451,Engineering Mathematics,Books,Wiley,760,0,New,Light,High,750,760
+PRD-0452,Wireless Headphones,Electronics,Logitech,1850,16,Good,Moderate,High,990,1030
+PRD-0453,Graphing Calculator TI-84,Calculators,Casio,6110,22,Used,Light,High,2050,2030
+PRD-0454,Coding Laptop Ryzen 5,Laptops,Apple,34920,11,Good,Moderate,High,20440,21130
+PRD-0455,5G Campus Smartphone,Mobile Phones,OnePlus,54640,0,New,Light,High,54210,55880
+PRD-0456,Hostel Bean Bag,Furniture,Generic,2960,11,Used,Moderate,Medium,1060,1050
+PRD-0457,Formal Blazer,Clothing,Decathlon,1420,19,Fair,Light,Low,540,560
+PRD-0458,Badminton Racket Set,Sports Equipment,Decathlon,1810,3,New,Light,Medium,1620,1700
+PRD-0459,LED Study Desk Lamp,Hostel Essentials,Philips,920,3,New,Light,High,870,890
+PRD-0460,Operating Systems Textbook,Books,McGraw Hill,880,18,Good,Light,High,490,490
+PRD-0461,Mechanical Keyboard,Electronics,Boat,3160,24,Used,Light,Medium,960,970
+PRD-0462,Financial Calculator,Calculators,Casio,4240,3,Like New,Light,Low,3110,3130
+PRD-0463,Student Ultrabook i5,Laptops,Dell,67100,18,Good,Moderate,High,34730,35270
+PRD-0464,Budget Dual-SIM Phone,Mobile Phones,Samsung,20280,10,Good,Light,High,13070,13310
+PRD-0465,Hostel Bean Bag,Furniture,Nilkamal,4340,15,Good,Light,Medium,2420,2410
+PRD-0466,Tech Fest Jacket,Clothing,Puma,530,17,Good,Moderate,Low,240,250
+PRD-0467,Badminton Racket Set,Sports Equipment,SG,1700,15,Good,Moderate,Medium,880,860
+PRD-0468,Induction Cooktop,Hostel Essentials,Syska,3040,1,New,Light,High,2970,3090
+PRD-0469,GATE CSE Prep Set,Books,Wiley,1120,1,New,Light,High,1100,1120
+PRD-0470,Power Bank 20000mAh,Electronics,JBL,5190,10,Used,Light,High,2160,2230
+PRD-0471,Scientific Calculator FX-991EX,Calculators,Texas Instruments,1120,11,Fair,Moderate,Medium,490,480
+PRD-0472,MacBook Air M1,Laptops,Asus,58010,0,New,Light,High,57560,57500
+PRD-0473,Budget Dual-SIM Phone,Mobile Phones,OnePlus,40100,27,Used,Moderate,Medium,10540,10900
+PRD-0474,Bookshelf Rack,Furniture,Nilkamal,3440,3,New,Light,Medium,3080,3190
+PRD-0475,Engineering Lab Coat,Clothing,Nike,3100,4,Like New,Moderate,High,2380,2380
+PRD-0476,Badminton Racket Set,Sports Equipment,Nivia,1680,1,Like New,Light,Medium,1380,1420
+PRD-0477,Insulated Water Bottle,Hostel Essentials,Milton,2140,21,Fair,Moderate,High,830,830
+PRD-0478,Engineering Mathematics,Books,MadeEasy,1160,13,Used,Light,High,460,470
+PRD-0479,USB-C Hub,Electronics,Anker,6200,29,Used,Moderate,High,1650,1590
+PRD-0480,Scientific Calculator FX-991EX,Calculators,HP,3110,17,Good,Moderate,High,1640,1670
+PRD-0481,ThinkPad Refurbished,Laptops,HP,41820,34,Used,Light,Medium,10030,10340
+PRD-0482,Budget Dual-SIM Phone,Mobile Phones,Xiaomi,53610,1,Like New,Moderate,Low,37350,36450
+PRD-0483,Hostel Bean Bag,Furniture,Godrej,4280,1,New,Light,Medium,3950,4030
+PRD-0484,Formal Blazer,Clothing,Puma,2530,17,Good,Light,Medium,1360,1410
+PRD-0485,Cricket Bat Willow,Sports Equipment,Cosco,1400,14,Fair,Heavy,Medium,520,540
+PRD-0486,LED Study Desk Lamp,Hostel Essentials,Milton,3080,1,New,Light,High,3010,3080
+PRD-0487,DBMS Reference Book,Books,Wiley,1030,8,Good,Moderate,High,630,610
+PRD-0488,Wireless Headphones,Electronics,Anker,5650,12,Used,Moderate,Medium,1990,1990
+PRD-0489,Financial Calculator,Calculators,HP,4230,1,New,Light,High,4140,4020
+PRD-0490,MacBook Air M1,Laptops,Asus,61990,6,Like New,Light,Medium,47240,47180
+PRD-0491,Android Student Phone,Mobile Phones,Xiaomi,50580,0,New,Light,Medium,47340,45960
+PRD-0492,Foldable Study Table,Furniture,Generic,7360,8,Like New,Light,Medium,5440,5400
+PRD-0493,Formal Blazer,Clothing,Allen Solly,2210,22,Fair,Light,Low,790,770
+PRD-0494,Basketball Size 7,Sports Equipment,Yonex,3240,16,Used,Light,High,1220,1240
+PRD-0495,LED Study Desk Lamp,Hostel Essentials,Philips,3240,8,Good,Light,High,2160,2160
+PRD-0496,DBMS Reference Book,Books,McGraw Hill,480,2,New,Light,Low,400,400
+PRD-0497,Mechanical Keyboard,Electronics,Anker,5190,10,Good,Light,High,3350,3480
+PRD-0498,Graphing Calculator TI-84,Calculators,Texas Instruments,2200,10,Fair,Light,High,1130,1180
+PRD-0499,Coding Laptop Ryzen 5,Laptops,Lenovo,70650,15,Used,Light,High,27070,27480
+PRD-0500,5G Campus Smartphone,Mobile Phones,Apple,50960,16,Good,Light,High,29640,28300
+PRD-0501,Ergonomic Study Chair,Furniture,Nilkamal,1500,3,New,Light,Medium,1350,1300
+PRD-0502,Tech Fest Jacket,Clothing,Allen Solly,3320,4,Like New,Light,Low,2400,2440
+PRD-0503,Basketball Size 7,Sports Equipment,Decathlon,1720,36,Fair,Light,High,510,520
+PRD-0504,Insulated Water Bottle,Hostel Essentials,Prestige,840,16,Fair,Heavy,High,320,310
+PRD-0505,Engineering Mathematics,Books,McGraw Hill,1080,19,Fair,Light,High,470,470
+PRD-0506,Bluetooth Speaker,Electronics,Logitech,3610,1,Like New,Light,High,3140,3270
+PRD-0507,Financial Calculator,Calculators,Texas Instruments,1590,12,Used,Heavy,Medium,490,510
+PRD-0508,Coding Laptop Ryzen 5,Laptops,Apple,51400,11,Good,Light,High,32600,31540
+PRD-0509,5G Campus Smartphone,Mobile Phones,Xiaomi,32610,10,Good,Light,Medium,19830,20340
+PRD-0510,Ergonomic Study Chair,Furniture,Nilkamal,8080,3,Like New,Moderate,Medium,5940,5900
+PRD-0511,Tech Fest Jacket,Clothing,CampusWear,1980,6,Good,Light,Low,1180,1230
+PRD-0512,Basketball Size 7,Sports Equipment,Nivia,4520,30,Fair,Light,Medium,1470,1500
+PRD-0513,Electric Kettle 1.5L,Hostel Essentials,Philips,820,28,Fair,Moderate,Medium,260,260
+PRD-0514,Operating Systems Textbook,Books,MadeEasy,1130,13,Good,Light,Medium,650,670
+PRD-0515,Bluetooth Speaker,Electronics,Logitech,4900,3,New,Light,High,4660,4460
+PRD-0516,Graphing Calculator TI-84,Calculators,Casio,6620,34,Used,Heavy,High,1380,1390
+PRD-0517,ThinkPad Refurbished,Laptops,Asus,66280,13,Used,Moderate,High,24280,23670
+PRD-0518,iPhone Pre-owned,Mobile Phones,Apple,18740,29,Used,Light,Medium,5090,5310
+PRD-0519,Hostel Bean Bag,Furniture,Godrej,8220,2,Like New,Moderate,Medium,6140,6040
+PRD-0520,Tech Fest Jacket,Clothing,CampusWear,2530,7,Like New,Moderate,Medium,1750,1680
+PRD-0521,Gym Dumbbell Pair,Sports Equipment,Decathlon,4270,3,New,Light,Medium,3830,3680
+PRD-0522,Induction Cooktop,Hostel Essentials,Prestige,820,23,Fair,Light,High,330,310
+PRD-0523,Data Structures & Algorithms,Books,MadeEasy,970,27,Used,Light,High,290,290
+PRD-0524,USB-C Hub,Electronics,Boat,1340,8,Like New,Moderate,High,970,980
+PRD-0525,Financial Calculator,Calculators,HP,6710,13,Fair,Light,Medium,3080,2990
+PRD-0526,ThinkPad Refurbished,Laptops,Dell,86390,12,Good,Moderate,Medium,46920,44790
+PRD-0527,Android Student Phone,Mobile Phones,Apple,18200,13,Fair,Moderate,High,8180,7920
+PRD-0528,Hostel Bean Bag,Furniture,IKEA,4840,6,Like New,Light,Medium,3690,3520
+PRD-0529,College Varsity Hoodie,Clothing,Allen Solly,2320,26,Used,Light,Low,620,590
+PRD-0530,Badminton Racket Set,Sports Equipment,Decathlon,4140,25,Used,Heavy,Medium,1010,1050
+PRD-0531,Extension Board,Hostel Essentials,Philips,3390,2,Like New,Moderate,High,2680,2710
+PRD-0532,DBMS Reference Book,Books,MadeEasy,1140,29,Fair,Heavy,Medium,310,300
+PRD-0533,USB-C Hub,Electronics,Boat,4610,3,Like New,Moderate,High,3600,3740
+PRD-0534,Graphing Calculator TI-84,Calculators,HP,6680,30,Used,Light,High,1880,1900
+PRD-0535,ThinkPad Refurbished,Laptops,Dell,76060,3,Like New,Moderate,Medium,55960,57420
+PRD-0536,Budget Dual-SIM Phone,Mobile Phones,Realme,46400,31,Fair,Heavy,Medium,12050,12090
+PRD-0537,Hostel Bean Bag,Furniture,Nilkamal,5380,0,New,Light,Medium,5040,4810
+PRD-0538,College Varsity Hoodie,Clothing,Nike,1540,5,Like New,Moderate,Low,1010,970
+PRD-0539,Basketball Size 7,Sports Equipment,SG,860,17,Good,Moderate,Medium,430,450
+PRD-0540,Extension Board,Hostel Essentials,Philips,3440,22,Used,Light,High,1150,1180
+PRD-0541,DBMS Reference Book,Books,Pearson,1130,23,Fair,Heavy,High,370,370
+PRD-0542,Wireless Headphones,Electronics,Boat,2560,34,Used,Moderate,Medium,570,590
+PRD-0543,Graphing Calculator TI-84,Calculators,Texas Instruments,7210,5,Like New,Moderate,High,5460,5560
+PRD-0544,Coding Laptop Ryzen 5,Laptops,HP,80170,13,Used,Moderate,High,29360,28710
+PRD-0545,iPhone Pre-owned,Mobile Phones,OnePlus,19550,18,Used,Light,Medium,6690,6830
+PRD-0546,Foldable Study Table,Furniture,Nilkamal,2360,13,Good,Light,Medium,1370,1390
+PRD-0547,Tech Fest Jacket,Clothing,Allen Solly,3680,27,Used,Moderate,Low,890,910
+PRD-0548,Cricket Bat Willow,Sports Equipment,SG,1160,15,Used,Moderate,High,410,410
+PRD-0549,Insulated Water Bottle,Hostel Essentials,Philips,1270,9,Good,Moderate,High,770,800
+PRD-0550,Engineering Mathematics,Books,MadeEasy,1320,36,Used,Heavy,High,260,260
+PRD-0551,Power Bank 20000mAh,Electronics,JBL,6160,29,Used,Light,Low,1540,1570
+PRD-0552,Graphing Calculator TI-84,Calculators,Sharp,7370,3,New,Light,High,7010,7170
+PRD-0553,Student Ultrabook i5,Laptops,Asus,85880,12,Good,Moderate,High,49440,48430
+PRD-0554,Android Student Phone,Mobile Phones,Xiaomi,42680,0,New,Light,Medium,39950,41770
+PRD-0555,Ergonomic Study Chair,Furniture,Nilkamal,2830,7,Like New,Light,Medium,2120,2190
+PRD-0556,Formal Blazer,Clothing,CampusWear,3510,1,Like New,Moderate,Medium,2660,2540
+PRD-0557,Badminton Racket Set,Sports Equipment,Yonex,2060,12,Good,Light,High,1280,1250
+PRD-0558,Insulated Water Bottle,Hostel Essentials,Pigeon,1990,30,Fair,Moderate,High,630,600
+PRD-0559,Data Structures & Algorithms,Books,MadeEasy,360,12,Used,Heavy,High,120,120
+PRD-0560,Wireless Headphones,Electronics,Boat,5020,2,New,Light,Medium,4570,4480
+PRD-0561,Scientific Calculator FX-991EX,Calculators,HP,7120,22,Fair,Moderate,Medium,2550,2430
+PRD-0562,Coding Laptop Ryzen 5,Laptops,Asus,46410,7,Like New,Moderate,Low,29580,28530
+PRD-0563,iPhone Pre-owned,Mobile Phones,Samsung,45280,14,Used,Light,Medium,16660,16780
+PRD-0564,Hostel Bean Bag,Furniture,Generic,5580,2,New,Light,Medium,5080,5200
+PRD-0565,Tech Fest Jacket,Clothing,Nike,2140,14,Used,Light,Low,720,730
+PRD-0566,Basketball Size 7,Sports Equipment,SG,1540,1,Like New,Moderate,High,1240,1190
+PRD-0567,Electric Kettle 1.5L,Hostel Essentials,Milton,800,8,Like New,Moderate,High,580,590
+PRD-0568,Operating Systems Textbook,Books,Pearson,930,12,Used,Light,High,380,380
+PRD-0569,Mechanical Keyboard,Electronics,Boat,5680,6,Like New,Moderate,Low,3680,3560
+PRD-0570,Graphing Calculator TI-84,Calculators,Texas Instruments,7290,7,Like New,Moderate,Medium,5050,4870
+PRD-0571,ThinkPad Refurbished,Laptops,Apple,62330,21,Fair,Moderate,High,24180,23230
+PRD-0572,5G Campus Smartphone,Mobile Phones,Xiaomi,18180,16,Used,Moderate,Medium,5960,6040
+PRD-0573,Ergonomic Study Chair,Furniture,Nilkamal,8060,30,Used,Light,Medium,2140,2160
+PRD-0574,Engineering Lab Coat,Clothing,CampusWear,2710,12,Good,Moderate,High,1560,1510
+PRD-0575,Gym Dumbbell Pair,Sports Equipment,SG,2980,8,Like New,Light,Medium,2200,2200
+PRD-0576,LED Study Desk Lamp,Hostel Essentials,Syska,3200,3,Like New,Moderate,High,2500,2520
+PRD-0577,Engineering Mathematics,Books,McGraw Hill,1340,4,Good,Light,Medium,890,870
+PRD-0578,USB-C Hub,Electronics,Boat,2820,1,New,Light,High,2760,2840
+PRD-0579,Financial Calculator,Calculators,Sharp,4570,0,New,Light,Low,3940,3870
+PRD-0580,ThinkPad Refurbished,Laptops,Dell,69920,28,Used,Light,High,20620,20370
+PRD-0581,5G Campus Smartphone,Mobile Phones,Realme,25490,17,Fair,Heavy,Medium,8920,9200
+PRD-0582,Bookshelf Rack,Furniture,Godrej,7590,29,Fair,Light,High,2680,2580
+PRD-0583,Engineering Lab Coat,Clothing,Nike,760,30,Used,Moderate,Low,170,160
+PRD-0584,Basketball Size 7,Sports Equipment,Decathlon,1570,7,Like New,Moderate,Medium,1090,1090
+PRD-0585,Induction Cooktop,Hostel Essentials,Pigeon,1260,15,Used,Heavy,Medium,370,350
+PRD-0586,Data Structures & Algorithms,Books,McGraw Hill,680,1,Like New,Light,High,590,580
+PRD-0587,Bluetooth Speaker,Electronics,Anker,4220,28,Used,Heavy,High,1020,1040
+PRD-0588,Graphing Calculator TI-84,Calculators,Casio,2620,29,Fair,Moderate,Medium,810,780
+PRD-0589,MacBook Air M1,Laptops,Asus,41350,36,Used,Light,High,9950,9960
+PRD-0590,Android Student Phone,Mobile Phones,Xiaomi,38720,28,Used,Light,Medium,10770,10650
+PRD-0591,Ergonomic Study Chair,Furniture,Nilkamal,2760,26,Used,Heavy,Medium,660,640
+PRD-0592,College Varsity Hoodie,Clothing,Nike,2400,29,Used,Light,Medium,650,650
+PRD-0593,Badminton Racket Set,Sports Equipment,Yonex,4550,1,Like New,Moderate,High,3650,3600
+PRD-0594,Electric Kettle 1.5L,Hostel Essentials,Syska,2160,8,Like New,Moderate,High,1560,1610
+PRD-0595,Engineering Mathematics,Books,Pearson,1220,5,Like New,Moderate,Medium,870,910
+PRD-0596,Wireless Headphones,Electronics,Boat,5800,23,Used,Moderate,High,1760,1800
+PRD-0597,Scientific Calculator FX-991EX,Calculators,Casio,5110,3,New,Light,High,4860,4950
+PRD-0598,ThinkPad Refurbished,Laptops,Apple,55740,1,New,Light,High,54530,55000
+PRD-0599,iPhone Pre-owned,Mobile Phones,Realme,36760,21,Used,Heavy,Medium,9710,9890
+PRD-0600,Foldable Study Table,Furniture,Godrej,5620,25,Used,Light,Medium,1670,1680

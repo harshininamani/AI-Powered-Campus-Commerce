@@ -1,0 +1,16 @@
+student_id,name,email,phone,department,year,role,is_verified,is_active,created_at,last_login_at,login_count,password_hash
+KITS101,Rahul Sharma,rahul.kits101@campus.edu,9876543210,CSE,4th Year,student,True,True,2026-12-16T09:51:39.306000,2026-12-19T09:27:07.485000,6,$2b$12$cCRr6fqgtn9B6tkzPG.PV.VW4P8tBfHS3wo4/rIUrPJpbTdlSkgwi
+KITS102,Priya Nair,priya.kits102@campus.edu,9876501234,CSE,3rd Year,student,True,True,2026-12-16T09:51:39.306000,,0,$2b$12$ZL9z4HcTlOhJCNGFCTSWDeS0ibpXtnso1kWIDKIDiO671uvdDIl7C
+KITS103,Karthik Reddy,karthik.kits103@campus.edu,9845011223,ECE,2nd Year,student,True,True,2026-12-16T09:51:39.306000,,0,$2b$12$h//mZGL82v/K611x7Dp2Ie1rz8taAozuvWza3oGAjM/XFjFrT8M8C
+KITS104,Ananya Verma,ananya.kits104@campus.edu,9811223344,IT,3rd Year,student,True,True,2026-12-16T09:51:39.306000,,0,$2b$12$v1pEv1eJVNvfY7s3ewP5AuB4ZWTOdKYRkse0VlYHbIsxDwuhFJDqO
+KITS106,vamshi,vamshi04@gmail.com,8893467812,ECE,4th Year,student,True,True,2026-12-16T10:28:34.773000,,0,$2b$12$WaDWaa1dA2oMfaUq8Q80ru6sguM6KFV3y/t10vZQ3mp87lC0LJwu.
+KITS109,SHRAVYA,shravya04@gmail.com,9056781231,CSE,3rd Year,student,True,True,2026-12-16T10:32:19.230000,,0,$2b$12$TDjTmqsLGnkNyzhxLZqB4ex2FSgRDaLU5fjEfeg3LFx/LBgmX4F46
+KITSE7,Harshini,harshininamani06@gmail.com,7661945180,CSE,3rd Year,student,True,True,2026-12-16T10:46:26.354000,2026-12-19T09:32:25.566000,10,$2b$12$radBdrl/PctF6d0vLQ/uQ.efJN.BAr3O6dcUTna88OEAHH4aZxZ/u
+KITS5F6,Shravya,shravyagotte31@gmail.com,9346470685,CSE,2nd Year,student,True,True,2026-12-17T04:27:43.242000,2026-12-19T08:05:27.369000,37,$2b$12$xGhJyBeeZgoc7ACPOxQ3UulMlcDDJFYLoybCPh.7lM7HQ9Psr8tbS
+KITS5E7,chitti,chitti23@gmail.com,9346470685,CSE,4th Year,student,True,True,2026-12-17T04:42:37.641000,,0,$2b$12$MegoaT3Qq4WZdBsE6I2Xl.2yuHV6FAhPMqaOirSsZlrodZ0F8R.N2
+ADMIN001,Campus Admin,admin@campus.edu,9000000001,Administration,Staff,admin,True,True,2026-12-17T04:54:53.082000,2026-12-19T08:25:06.648000,1,$2b$12$qZBuX5yrrEdq4/JCEMmQ0OEp0CSu111jN6qZJ9NSRg2VYD3wwxO6q
+23281A05E7,harshini,spazharshu@gmail.com,7661945180,CSE,4th Year,student,True,True,2026-12-17T06:00:19.555000,,0,$2b$12$slQZKyEoQ0zSWyBRoNsWl.hA0Rl1NA/MLFO.GWz04fCScoJvGifw.
+KITS19,Vamshi,vamshikanakanala6@gmail.com,7093515607,CSE,Faculty / Staff,staff,True,True,2026-12-18T08:43:27.982000,2026-12-18T10:38:20.336000,1,$2b$12$cXRXwsJzQNMSfi/w.xrGG.q0S2GVaiBp0.Xrmc39VqOhowqRZFFPe
+KITS20,Anjali,anjali.kaniganti04@gmail.com,9398906518,CSE,4th Year,student,True,True,2026-12-18T10:14:15.528000,2026-12-18T10:38:20.697000,1,$2b$12$NtCAaUv/DhGaZcZ2IxJBgOqjeEMgOBXrN4.dyCHevK0RIVsFnZc.e
+2328566,nitya,nityakarnala2006@gmail.com,6300296189,CSE,4th Year,student,True,True,2026-12-19T07:34:13.203000,2026-12-19T07:50:12.532000,4,$2b$12$EnRD60p2PvgrtAxgMMwhuet12q.FNo3MmASbCnMDlUCnPURynZCQq
+23281A05E0,asia,asiasulthanaasia@gmail.com,8897586943,CSE,4th Year,admin,False,True,2026-12-19T08:28:01.072000,2026-12-19T09:47:40.529000,6,$2b$12$7GNK3x/TZdVJAnWKbzSJk.Gmv3orXJJM2ZZdUOGEf/XH2p4Myn30W

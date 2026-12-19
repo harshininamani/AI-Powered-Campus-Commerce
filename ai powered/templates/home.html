@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Home | AI Powered Campus Commerce{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+  <div class="hero-bg" style="background-image: url('{{ url_for('static', filename='images/campus-hero.jpg') }}');"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <h1 class="hero-title">
+      Find Your<br />
+      Next <span>Good Thing</span>
+    </h1>
+    <p class="hero-subtitle">
+      Buy, Sell, Exchange or Rent within your college campus.
+    </p>
+
+    <form action="{{ url_for('browse') }}" method="GET" class="hero-search-form">
+      <span style="color:var(--muted);margin-right:6px;">🔍</span>
+      <input
+        type="text"
+        name="q"
+        placeholder="Search for books, electronics, and more..."
+        aria-label="Search campus products"
+      />
+      <button type="submit" class="btn btn-yellow btn-pill" style="padding:10px 26px;">
+        Search
+      </button>
+    </form>
+
+    <div class="hero-cta-wrap">
+      <a href="{{ url_for('browse') }}" class="btn btn-yellow btn-pill" style="padding:12px 26px;font-size:0.98rem;">
+        Browse Products →
+      </a>
+    </div>
+  </div>
+
+  <!-- Navy & Yellow bottom wave matching reference -->
+  <svg class="hero-wave" viewBox="0 0 1440 85" preserveAspectRatio="none" height="72">
+    <path d="M0,45 C420,95 960,5 1440,58 L1440,85 L0,85 Z" fill="#F5B700"></path>
+    <path d="M0,58 C460,100 980,22 1440,70 L1440,85 L0,85 Z" fill="#0B2545"></path>
+  </svg>
+</section>
+{% endblock %}

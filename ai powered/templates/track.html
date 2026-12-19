@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Track Your Order | AI Powered Campus Commerce{% endblock %}
+
+{% block content %}
+<div class="page-wrap">
+  <div class="browse-header">
+    <h1>Track Your Order</h1>
+    <div style="display:flex;gap:8px;">
+      <a href="{{ url_for('track_orders', view='buyer') }}" class="btn {% if view_mode != 'seller' %}btn-navy{% else %}btn-outline{% endif %}">
+        My Purchases ({{ buyer_orders|length }})
+      </a>
+      <a href="{{ url_for('track_orders', view='seller') }}" class="btn {% if view_mode == 'seller' %}btn-navy{% else %}btn-outline{% endif %}">
+        Orders Received as Seller ({{ seller_orders|length }})
+      </a>
+    </div>
+  </div>
+
+  {% if active_order %}
+  <div class="panel-card" style="margin-bottom:24px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--border);">
+      <div style="display:flex;gap:16px;align-items:center;">
+        <img src="{{ active_order.product_image }}" alt="{{ active_order.product_name }}" style="width:72px;height:72px;object-fit:contain;border-radius:12px;background:#f8fafc;border:1px solid var(--border);padding:6px;" />
+        <div>
+          <div style="font-size:0.82rem;font-weight:700;color:var(--blue);">Order ID: {{ active_order.order_code }}</div>
+          <h2 style="font-size:1.25rem;color:var(--navy);">{{ active_order.product_name }}</h2>
+          <div style="font-size:0.86rem;color:var(--muted);">
+            Type: <strong>{{ active_order.transaction_type }}</strong>
+            {% if active_order.rental_duration != 'N/A' %} ({{ active_order.rental_duration }}){% endif %}
+            • Amount: <strong>₹{{ active_order.amount }}</strong>
+            • Seller: <strong>{{ active_order.seller_name }}</strong> ({{ active_order.seller_email }})
+          </div>
+          {% if active_order.exchange_offer != 'N/A' %}
+          <div style="font-size:0.84rem;color:var(--navy);">Exchange Offer: {{ active_order.exchange_offer }}</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div style="text-align:right;">
+        <div style="font-size:0.8rem;color:var(--muted);">Order Date: {{ active_order.created_at.strftime('%b %d, %Y') }}</div>
+        <span class="cond-badge cond-New" style="font-size:0.85rem;margin-top:4px;display:inline-block;">
+          Current Status: {{ active_order.status }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Horizontal 4-Stage Progress Timeline matching reference -->
+    {% set current_idx = stages.index(active_order.status) if active_order.status in stages else -1 %}
+    <div class="timeline">
+      {% set icons = ['📦', '✓', '🏬', '🎉'] %}
+      {% for st in stages %}
+        {% set loop_idx = loop.index0 %}
+        {% set is_done = current_idx >= loop_idx %}
+        <div class="timeline-step {% if is_done %}done{% endif %}">
+          <div class="step-circle">{{ '✓' if is_done else icons[loop_idx] }}</div>
+          <div style="font-weight:700;color:var(--navy);font-size:0.94rem;">{{ st }}</div>
+          <div style="font-size:0.78rem;color:var(--muted);">
+            {% if is_done %}
+              ({{ active_order.updated_at.strftime('%b %d, %Y') }})
+            {% else %}
+              (Pending)
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Blue Info Banner matching reference -->
+    <div class="info-banner">
+      <span>ℹ️</span>
+      <span>
+        {% if active_order.status == 'Order Placed' %}
+          Your order is placed and waiting for seller confirmation.
+        {% elif active_order.status == 'Seller Confirmed' %}
+          Your order is confirmed and ready for pickup soon!
+        {% elif active_order.status == 'Ready for Pickup' %}
+          Your order is ready for pickup at the campus meetup point!
+        {% elif active_order.status == 'Completed' %}
+          Transaction completed! Leave a review on the Reviews & Ratings page.
+        {% else %}
+          Order status: {{ active_order.status }}.
+        {% endif %}
+      </span>
+    </div>
+
+    {% if active_order.seller_id == session.get('user_id') or session.get('role') == 'admin' %}
+    <div style="margin-top:20px;padding:16px;background:#f8fafc;border-radius:12px;border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div>
+        <strong style="color:var(--navy);">Seller / Admin Status Update</strong>
+        <div style="font-size:0.82rem;color:var(--muted);">Buyer: {{ active_order.buyer_name }} ({{ active_order.buyer_email }})</div>
+      </div>
+      <form action="{{ url_for('update_order_status', order_id=active_order._id) }}" method="POST" style="display:flex;gap:10px;align-items:center;">
+        <select name="status" class="form-control" style="width:auto;">
+          {% for st in stages %}
+            <option value="{{ st }}" {% if active_order.status == st %}selected{% endif %}>{{ st }}</option>
+          {% endfor %}
+          <option value="Cancelled" {% if active_order.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+        </select>
+        <button type="submit" class="btn btn-navy">Update Status</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <!-- List of all orders in current tab -->
+  <div class="panel-card">
+    <h3 style="color:var(--navy);margin-bottom:12px;">
+      {{ 'Incoming Orders to Fulfill' if view_mode == 'seller' else 'All My Orders' }}
+    </h3>
+    {% if orders %}
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Product</th>
+          <th>Type</th>
+          <th>Counterparty</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in orders %}
+        <tr>
+          <td><strong>{{ o.order_code }}</strong></td>
+          <td>{{ o.product_name }}</td>
+          <td>{{ o.transaction_type }} (₹{{ o.amount }})</td>
+          <td>{{ o.buyer_name if view_mode == 'seller' else o.seller_name }}</td>
+          <td><span class="cond-badge cond-Good">{{ o.status }}</span></td>
+          <td>
+            <a href="{{ url_for('track_orders', view=view_mode, order=o.order_code) }}" class="btn btn-outline" style="padding:5px 12px;font-size:0.82rem;">View Timeline</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p style="color:var(--muted);">No orders found in this view yet. <a href="{{ url_for('browse') }}" style="color:var(--blue);font-weight:700;">Browse products</a> to place an order!</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

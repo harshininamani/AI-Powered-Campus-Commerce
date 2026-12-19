@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}My Listings | AI Powered Campus Commerce{% endblock %}
+
+{% block content %}
+<div class="page-wrap">
+  <div class="workspace-grid">
+    <aside class="sidebar-card">
+      <a href="{{ url_for('home') }}" class="sidebar-link"><span>🏠</span> Dashboard</a>
+      <a href="{{ url_for('sell') }}" class="sidebar-link"><span>➕</span> Upload Product</a>
+      <a href="{{ url_for('my_listings') }}" class="sidebar-link active"><span>📦</span> My Listings</a>
+      <a href="{{ url_for('track_orders') }}" class="sidebar-link"><span>🚚</span> My Orders</a>
+      <a href="{{ url_for('reviews') }}" class="sidebar-link"><span>⭐</span> Reviews</a>
+      <a href="{{ url_for('account') }}" class="sidebar-link"><span>⚙️</span> Settings</a>
+    </aside>
+
+    <section>
+      <div class="browse-header">
+        <h1>My Uploaded Listings ({{ listings|length }})</h1>
+        <a href="{{ url_for('sell') }}" class="btn btn-yellow">+ Upload New Product</a>
+      </div>
+
+      {% if listings %}
+      <div class="products-grid">
+        {% for p in listings %}
+        <article class="product-card">
+          <div class="product-thumb-wrap">
+            <span class="tx-pill">{{ p.status|title }}</span>
+            <img src="{{ p.image_url }}" alt="{{ p.name }}" />
+          </div>
+          <div class="product-body">
+            <div class="product-title">{{ p.name }}</div>
+            <div class="product-meta-row">
+              <span class="product-price">₹{{ "{:,}".format(p.expected_price|int) }}</span>
+              <span class="cond-badge cond-{{ p.condition }}">{{ p.condition }}</span>
+            </div>
+            <div class="seller-line">{{ p.category }} • {{ p.transaction_type }}</div>
+            <div style="display:flex;gap:8px;margin-top:auto;">
+              <a href="{{ url_for('product_detail', product_id=p._id) }}" class="btn btn-navy" style="flex:1;padding:8px;">View</a>
+              <form action="{{ url_for('delete_product', product_id=p._id) }}" method="POST" onsubmit="return confirm('Remove this listing?');">
+                <button type="submit" class="btn btn-danger" style="padding:8px 12px;">Delete</button>
+              </form>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="panel-card" style="text-align:center;padding:40px;">
+        <h3 style="color:var(--navy);margin-bottom:8px;">You haven't listed any products yet</h3>
+        <p style="color:var(--muted);margin-bottom:16px;">Upload books, electronics, or hostel items to sell, exchange, or rent on campus.</p>
+        <a href="{{ url_for('sell') }}" class="btn btn-navy">Upload Your First Product</a>
+      </div>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

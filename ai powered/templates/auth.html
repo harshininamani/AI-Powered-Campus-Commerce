@@ -1,0 +1,131 @@
+{% set hide_navbar = True %}
+{% extends "base.html" %}
+
+{% block title %}Student Registration & Login | AI Powered Campus Commerce{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <div style="width:100%;max-width:960px;">
+    <div class="auth-split">
+      <!-- Left Navy Brand Panel -->
+      <div class="auth-left">
+        <div class="auth-left-logo">
+          <svg width="64" height="64" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="6" y="13" width="28" height="22" rx="5" fill="#FFFFFF"/>
+            <path d="M14 13V10C14 6.686 16.686 4 20 4C23.314 4 26 6.686 26 10V13" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M20 17L29 21.5L20 26L11 21.5L20 17Z" fill="#F5B700"/>
+            <path d="M14.5 23.8V28C14.5 29.6 17 31 20 31C23 31 25.5 29.6 25.5 28V23.8" stroke="#0B2545" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <h2>AI POWERED<span>CAMPUS COMMERCE</span></h2>
+          <p>Buy • Sell • Exchange • Rent<br/>Within Your Campus</p>
+        </div>
+
+        <img src="{{ url_for('static', filename='images/campus-hero.jpg') }}" alt="College Campus" class="auth-campus-img" />
+      </div>
+
+      <!-- Right Form Panel -->
+      <div class="auth-right">
+        <div class="auth-tabs">
+          <div class="auth-tab {% if active_tab != 'login' %}active{% endif %}" onclick="switchAuthTab('register')">Register</div>
+          <div class="auth-tab {% if active_tab == 'login' %}active{% endif %}" onclick="switchAuthTab('login')">Login</div>
+        </div>
+
+        <!-- Register Panel -->
+        <div id="registerPanel" style="{% if active_tab == 'login' %}display:none;{% endif %}">
+          <h3>Student Registration</h3>
+          <form action="{{ url_for('register') }}" method="POST">
+            <div class="input-icon-group">
+              <span>👤</span>
+              <input type="text" name="full_name" placeholder="Full Name" required />
+            </div>
+            <div class="input-icon-group">
+              <span>✉️</span>
+              <input type="email" name="email" placeholder="College Email ID (e.g. name@campus.edu)" required />
+            </div>
+            <div class="input-icon-group">
+              <span>🪪</span>
+              <input type="text" name="college_id" placeholder="College ID (e.g. 22CSE104)" required />
+            </div>
+            <div class="input-icon-group">
+              <span>🔒</span>
+              <input type="password" name="password" placeholder="Create Password (min 6 chars)" minlength="6" required />
+            </div>
+            <div class="input-icon-group">
+              <span>🔒</span>
+              <input type="password" name="confirm_password" placeholder="Confirm Password" minlength="6" required />
+            </div>
+
+            <button type="submit" class="btn btn-navy" style="width:100%;margin-top:6px;">Register</button>
+          </form>
+
+          <p style="text-align:center;font-size:0.86rem;color:var(--muted);margin-top:12px;">
+            Already have an account?
+            <a href="javascript:void(0)" onclick="switchAuthTab('login')" style="color:var(--blue);font-weight:700;">Login</a>
+          </p>
+
+          <div class="auth-divider">OR</div>
+          <a href="{{ url_for('verify_email') }}" class="btn btn-outline" style="width:100%;">
+            ✉️ Verify with College Email
+          </a>
+        </div>
+
+        <!-- Login Panel -->
+        <div id="loginPanel" style="{% if active_tab != 'login' %}display:none;{% endif %}">
+          <h3>Student Login</h3>
+          <form action="{{ url_for('login') }}" method="POST">
+            <div class="input-icon-group">
+              <span>✉️</span>
+              <input type="email" name="email" placeholder="College Email ID" required />
+            </div>
+            <div class="input-icon-group">
+              <span>🔒</span>
+              <input type="password" name="password" placeholder="Password" required />
+            </div>
+
+            <button type="submit" class="btn btn-navy" style="width:100%;margin-top:8px;">Login</button>
+          </form>
+
+          <p style="text-align:center;font-size:0.86rem;color:var(--muted);margin-top:12px;">
+            New to campus commerce?
+            <a href="javascript:void(0)" onclick="switchAuthTab('register')" style="color:var(--blue);font-weight:700;">Register</a>
+          </p>
+
+          <div class="auth-divider">OR</div>
+          <a href="{{ url_for('verify_email') }}" class="btn btn-outline" style="width:100%;margin-bottom:10px;">
+            ✉️ Verify with College Email
+          </a>
+          <a href="{{ url_for('admin_login') }}" class="btn btn-yellow" style="width:100%;">
+            🛡 Admin Login
+          </a>
+
+          <div style="margin-top:14px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid var(--border);font-size:0.8rem;color:var(--muted);">
+            <strong>Demo Student:</strong> <code>student@campus.edu</code> / <code>Student@123</code><br/>
+            <strong>Demo Admin:</strong> <code>admin@campus.edu</code> / <code>Admin@123</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function switchAuthTab(tab) {
+  const regPanel = document.getElementById("registerPanel");
+  const logPanel = document.getElementById("loginPanel");
+  const tabs = document.querySelectorAll(".auth-tab");
+  if (tab === "login") {
+    regPanel.style.display = "none";
+    logPanel.style.display = "block";
+    tabs[0].classList.remove("active");
+    tabs[1].classList.add("active");
+  } else {
+    regPanel.style.display = "block";
+    logPanel.style.display = "none";
+    tabs[0].classList.add("active");
+    tabs[1].classList.remove("active");
+  }
+}
+</script>
+{% endblock %}

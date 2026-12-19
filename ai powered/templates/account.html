@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}My Account | AI Powered Campus Commerce{% endblock %}
+
+{% block content %}
+<div class="page-wrap">
+  <div class="browse-header">
+    <h1>My Account & Preferences</h1>
+    <a href="{{ url_for('logout') }}" class="btn btn-outline">Logout</a>
+  </div>
+
+  <div class="sell-grid">
+    <div style="display:flex;flex-direction:column;gap:20px;">
+      <!-- Profile + AI Interests -->
+      <div class="panel-card">
+        <h2 style="color:var(--navy);font-size:1.2rem;margin-bottom:12px;">Student Profile</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:0.92rem;margin-bottom:18px;">
+          <div><strong>Full Name:</strong> {{ user.full_name }}</div>
+          <div><strong>College ID:</strong> {{ user.college_id }}</div>
+          <div><strong>College Email:</strong> {{ user.email }}</div>
+          <div>
+            <strong>Verification:</strong>
+            {% if user.is_verified %}
+              <span class="cond-badge cond-New">✓ Verified</span>
+            {% else %}
+              <a href="{{ url_for('verify_email') }}" class="cond-badge cond-Used">Pending — Verify Now</a>
+            {% endif %}
+          </div>
+        </div>
+
+        <form action="{{ url_for('account') }}" method="POST">
+          <label style="display:block;font-weight:700;color:var(--navy);margin-bottom:8px;">
+            Personalized AI Recommendation Interests
+          </label>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+            {% for cat in categories %}
+            <label style="display:flex;align-items:center;gap:6px;background:#f8fafc;border:1px solid var(--border);padding:7px 12px;border-radius:999px;font-size:0.88rem;cursor:pointer;">
+              <input type="checkbox" name="interests" value="{{ cat }}" {% if cat in (user.interests or []) %}checked{% endif %} />
+              {{ cat }}
+            </label>
+            {% endfor %}
+          </div>
+          <button type="submit" class="btn btn-navy">Save AI Interests</button>
+        </form>
+      </div>
+
+      <!-- Notifications -->
+      <div class="panel-card">
+        <h2 style="color:var(--navy);font-size:1.2rem;margin-bottom:12px;">🔔 Recent Notifications</h2>
+        {% if notifications %}
+          {% for n in notifications %}
+          <div style="padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <div>
+              <strong style="color:var(--navy);font-size:0.92rem;">{{ n.title }}</strong>
+              <div style="font-size:0.85rem;color:var(--muted);">{{ n.message }}</div>
+            </div>
+            <a href="{{ n.link }}" class="btn btn-outline" style="padding:5px 12px;font-size:0.8rem;">Open</a>
+          </div>
+          {% endfor %}
+        {% else %}
+          <p style="color:var(--muted);font-size:0.9rem;">No notifications yet.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- File Complaint & My Complaints -->
+    <div style="display:flex;flex-direction:column;gap:20px;">
+      <div class="panel-card">
+        <h2 style="color:var(--navy);font-size:1.15rem;margin-bottom:10px;">📢 File a Complaint</h2>
+        <form action="{{ url_for('add_complaint') }}" method="POST">
+          <input type="hidden" name="target_type" value="general" />
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" name="subject" class="form-control" placeholder="e.g. Late pickup or listing issue" required />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea name="description" rows="3" class="form-control" placeholder="Explain what happened..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-yellow" style="width:100%;">Submit Complaint</button>
+        </form>
+      </div>
+
+      <div class="panel-card">
+        <h3 style="color:var(--navy);font-size:1.05rem;margin-bottom:10px;">My Submitted Complaints</h3>
+        {% if complaints %}
+          {% for c in complaints %}
+          <div style="padding:10px 0;border-bottom:1px solid var(--border);font-size:0.86rem;">
+            <div style="display:flex;justify-content:space-between;">
+              <strong>{{ c.subject }}</strong>
+              <span class="cond-badge cond-Used">{{ c.status }}</span>
+            </div>
+            <p style="color:var(--muted);margin-top:3px;">{{ c.description }}</p>
+            {% if c.admin_note %}
+              <p style="color:var(--blue);margin-top:3px;">Admin note: {{ c.admin_note }}</p>
+            {% endif %}
+          </div>
+          {% endfor %}
+        {% else %}
+          <p style="color:var(--muted);font-size:0.86rem;">No complaints filed.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

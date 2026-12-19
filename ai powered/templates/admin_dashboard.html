@@ -1,0 +1,254 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | AI Powered Campus Commerce{% endblock %}
+
+{% block content %}
+<div class="admin-shell">
+  <!-- Dark Navy Admin Sidebar matching reference -->
+  <aside class="admin-sidebar">
+    <div style="font-size:0.78rem;text-transform:uppercase;color:#94a3b8;padding:0 14px 12px;letter-spacing:0.7px;">
+      Admin Console
+    </div>
+    <a href="{{ url_for('admin_dashboard', tab='overview') }}" class="admin-nav-link {% if active_tab == 'overview' %}active{% endif %}">📊 Admin Dashboard</a>
+    <a href="{{ url_for('admin_dashboard', tab='users') }}" class="admin-nav-link {% if active_tab == 'users' %}active{% endif %}">👥 Manage Users</a>
+    <a href="{{ url_for('admin_dashboard', tab='products') }}" class="admin-nav-link {% if active_tab == 'products' %}active{% endif %}">📦 Manage Products</a>
+    <a href="{{ url_for('admin_dashboard', tab='transactions') }}" class="admin-nav-link {% if active_tab == 'transactions' %}active{% endif %}">💳 Transactions</a>
+    <a href="{{ url_for('admin_dashboard', tab='complaints') }}" class="admin-nav-link {% if active_tab == 'complaints' %}active{% endif %}">⚠️ Complaints</a>
+    <a href="{{ url_for('admin_dashboard', tab='reports') }}" class="admin-nav-link {% if active_tab == 'reports' %}active{% endif %}">📈 Reports & Analytics</a>
+    <a href="{{ url_for('logout') }}" class="admin-nav-link" style="margin-top:18px;color:#fca5a5;">🚪 Logout</a>
+  </aside>
+
+  <!-- Main Admin Workspace -->
+  <main class="admin-main">
+    <h1 style="color:var(--navy);font-size:1.65rem;margin-bottom:20px;">Admin Dashboard</h1>
+
+    <!-- 4 KPI Cards matching reference -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div style="font-size:1.4rem;">👤</div>
+        <div style="color:var(--muted);font-size:0.86rem;font-weight:600;">Total Users</div>
+        <div class="kpi-value">{{ total_users }}</div>
+      </div>
+      <div class="kpi-card">
+        <div style="font-size:1.4rem;">📦</div>
+        <div style="color:var(--muted);font-size:0.86rem;font-weight:600;">Total Listings</div>
+        <div class="kpi-value">{{ total_listings }}</div>
+      </div>
+      <div class="kpi-card">
+        <div style="font-size:1.4rem;">🛍️</div>
+        <div style="color:var(--muted);font-size:0.86rem;font-weight:600;">Total Transactions</div>
+        <div class="kpi-value">{{ total_transactions }}</div>
+      </div>
+      <div class="kpi-card">
+        <div style="font-size:1.4rem;">⚠️</div>
+        <div style="color:var(--muted);font-size:0.86rem;font-weight:600;">Complaints</div>
+        <div class="kpi-value">{{ total_complaints }}</div>
+      </div>
+    </div>
+
+    {% if active_tab == 'overview' %}
+    <!-- Overview: Monthly Transactions Chart + Recent Complaints matching reference -->
+    <div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:20px;">
+      <div class="panel-card">
+        <h2 style="font-size:1.12rem;color:var(--navy);margin-bottom:12px;">Monthly Transactions</h2>
+        <svg viewBox="0 0 460 190" style="width:100%;height:auto;" aria-label="Monthly Transactions Line Chart">
+          <line x1="40" y1="25" x2="40" y2="155" stroke="#cbd5e1" stroke-width="1.5"/>
+          <line x1="40" y1="155" x2="435" y2="155" stroke="#cbd5e1" stroke-width="1.5"/>
+          <line x1="40" y1="90" x2="435" y2="90" stroke="#e2e8f0" stroke-dasharray="4"/>
+          <line x1="40" y1="35" x2="435" y2="35" stroke="#e2e8f0" stroke-dasharray="4"/>
+
+          <!-- Dynamic polyline from monthly_counts -->
+          {% set pts = [] %}
+          {% for val in monthly_counts %}
+            {% set x = 65 + (loop.index0 * 88) %}
+            {% set y = 148 - (val * 2.2 if val * 2.2 < 110 else 110) %}
+            {% set _ = pts.append(x|string + ',' + y|round(1)|string) %}
+          {% endfor %}
+          <polyline fill="none" stroke="#2563EB" stroke-width="3" points="{{ pts|join(' ') }}"/>
+          {% for val in monthly_counts %}
+            {% set x = 65 + (loop.index0 * 88) %}
+            {% set y = 148 - (val * 2.2 if val * 2.2 < 110 else 110) %}
+            <circle cx="{{ x }}" cy="{{ y|round(1) }}" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+            <text x="{{ x }}" y="{{ (y - 10)|round(1) }}" text-anchor="middle" font-size="11" fill="#0B2545" font-weight="700">{{ val }}</text>
+            <text x="{{ x }}" y="175" text-anchor="middle" font-size="11" fill="#64748b">{{ monthly_labels[loop.index0] }}</text>
+          {% endfor %}
+        </svg>
+      </div>
+
+      <div class="panel-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h2 style="font-size:1.12rem;color:var(--navy);">Recent Complaints</h2>
+          <a href="{{ url_for('admin_dashboard', tab='complaints') }}" style="color:var(--blue);font-size:0.84rem;font-weight:700;">View All →</a>
+        </div>
+        {% for c in complaints[:4] %}
+        <div style="padding:11px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-weight:700;color:#991b1b;font-size:0.9rem;">⚠️ {{ c.subject }}</div>
+            <div style="font-size:0.78rem;color:var(--muted);">By {{ c.reporter_name }} • {{ c.status }}</div>
+          </div>
+          <span style="font-size:0.76rem;color:var(--muted);">{{ c.created_at.strftime('%b %d') }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% elif active_tab == 'users' %}
+    <div class="panel-card">
+      <h2 style="color:var(--navy);margin-bottom:14px;">Manage Registered Students</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Name</th><th>College Email</th><th>College ID</th><th>Verified</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+          <tr>
+            <td><strong>{{ u.full_name }}</strong></td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.college_id }}</td>
+            <td>{{ '✓ Yes' if u.is_verified else 'Pending' }}</td>
+            <td><span class="cond-badge {{ 'cond-New' if u.is_active else 'cond-Used' }}">{{ 'Active' if u.is_active else 'Suspended' }}</span></td>
+            <td>
+              <form action="{{ url_for('admin_toggle_user', user_id=u._id) }}" method="POST">
+                <button type="submit" class="btn btn-outline" style="padding:5px 12px;font-size:0.8rem;">
+                  {{ 'Suspend' if u.is_active else 'Activate' }}
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% elif active_tab == 'products' %}
+    <div class="panel-card">
+      <h2 style="color:var(--navy);margin-bottom:14px;">Manage Listings & Reported Content</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Product</th><th>Category</th><th>Price</th><th>Seller</th><th>Reported</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          {% for p in products %}
+          <tr>
+            <td><strong>{{ p.name }}</strong></td>
+            <td>{{ p.category }} ({{ p.transaction_type }})</td>
+            <td>₹{{ p.expected_price }}</td>
+            <td>{{ p.seller_name }}</td>
+            <td>
+              {% if p.is_reported %}
+                <span class="cond-badge trust-low">🚩 {{ p.report_reason or 'Reported' }}</span>
+              {% else %}
+                <span style="color:var(--muted);">Clean</span>
+              {% endif %}
+            </td>
+            <td style="display:flex;gap:6px;">
+              {% if p.is_reported %}
+              <form action="{{ url_for('admin_product_action', product_id=p._id) }}" method="POST">
+                <input type="hidden" name="action" value="clear_report" />
+                <button type="submit" class="btn btn-outline" style="padding:5px 10px;font-size:0.78rem;">Clear Flag</button>
+              </form>
+              {% endif %}
+              <form action="{{ url_for('admin_product_action', product_id=p._id) }}" method="POST">
+                <input type="hidden" name="action" value="remove" />
+                <button type="submit" class="btn btn-danger" style="padding:5px 10px;font-size:0.78rem;">Remove</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% elif active_tab == 'transactions' %}
+    <div class="panel-card">
+      <h2 style="color:var(--navy);margin-bottom:14px;">Monitor Campus Transactions</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Order ID</th><th>Product</th><th>Buyer → Seller</th><th>Amount</th><th>Status</th><th>Update</th></tr>
+        </thead>
+        <tbody>
+          {% for t in transactions %}
+          <tr>
+            <td><strong>{{ t.order_code }}</strong></td>
+            <td>{{ t.product_name }} ({{ t.transaction_type }})</td>
+            <td>{{ t.buyer_name }} → {{ t.seller_name }}</td>
+            <td>₹{{ t.amount }}</td>
+            <td><span class="cond-badge cond-Good">{{ t.status }}</span></td>
+            <td>
+              <form action="{{ url_for('update_order_status', order_id=t._id) }}" method="POST" style="display:flex;gap:6px;">
+                <input type="hidden" name="from_admin" value="1" />
+                <select name="status" class="form-control" style="padding:5px 8px;font-size:0.8rem;width:auto;">
+                  {% for st in stages %}
+                    <option value="{{ st }}" {% if t.status == st %}selected{% endif %}>{{ st }}</option>
+                  {% endfor %}
+                  <option value="Cancelled" {% if t.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                </select>
+                <button type="submit" class="btn btn-navy" style="padding:5px 10px;font-size:0.78rem;">Save</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% elif active_tab == 'complaints' %}
+    <div class="panel-card">
+      <h2 style="color:var(--navy);margin-bottom:14px;">Review Complaints & Reports</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Subject</th><th>Reporter</th><th>Description</th><th>Status</th><th>Resolve</th></tr>
+        </thead>
+        <tbody>
+          {% for c in complaints %}
+          <tr>
+            <td><strong>{{ c.subject }}</strong><br/><span style="font-size:0.76rem;color:var(--muted);">{{ c.target_type }}</span></td>
+            <td>{{ c.reporter_name }}</td>
+            <td style="max-width:260px;">{{ c.description }}</td>
+            <td><span class="cond-badge cond-Used">{{ c.status }}</span></td>
+            <td>
+              <form action="{{ url_for('admin_resolve_complaint', complaint_id=c._id) }}" method="POST" style="display:flex;gap:6px;flex-wrap:wrap;">
+                <select name="status" class="form-control" style="padding:5px 8px;font-size:0.8rem;width:auto;">
+                  <option value="Open" {% if c.status == 'Open' %}selected{% endif %}>Open</option>
+                  <option value="Under Review" {% if c.status == 'Under Review' %}selected{% endif %}>Under Review</option>
+                  <option value="Resolved" {% if c.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+                </select>
+                <input type="text" name="admin_note" value="{{ c.admin_note }}" placeholder="Note" class="form-control" style="padding:5px 8px;font-size:0.8rem;width:130px;" />
+                <button type="submit" class="btn btn-navy" style="padding:5px 10px;font-size:0.78rem;">Update</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% elif active_tab == 'reports' %}
+    <div class="panel-card">
+      <h2 style="color:var(--navy);margin-bottom:14px;">Reports & Category Analytics</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;">
+        <div>
+          <h3 style="font-size:1rem;color:var(--navy);margin-bottom:10px;">Listings by Category</h3>
+          {% for cat, count in category_counts.items() %}
+          <div class="bar-row" style="grid-template-columns:100px 1fr 40px;">
+            <span>{{ cat }}</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:{{ (count * 18) if (count * 18) <= 100 else 100 }}%;background:var(--navy);"></div>
+            </div>
+            <strong>{{ count }}</strong>
+          </div>
+          {% endfor %}
+        </div>
+        <div>
+          <h3 style="font-size:1rem;color:var(--navy);margin-bottom:10px;">Flagged Listings Summary</h3>
+          <p style="color:var(--muted);font-size:0.9rem;margin-bottom:10px;">
+            Currently <strong>{{ reported_products|length }}</strong> listing(s) flagged by students for moderation.
+          </p>
+          <a href="{{ url_for('admin_dashboard', tab='products') }}" class="btn btn-yellow">Moderate Listings</a>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </main>
+</div>
+{% endblock %}

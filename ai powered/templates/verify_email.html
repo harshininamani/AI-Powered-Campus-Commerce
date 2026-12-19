@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Verify College Email | AI Powered Campus Commerce{% endblock %}
+
+{% block content %}
+<div class="page-wrap" style="max-width:540px;">
+  <div class="panel-card">
+    <h1 style="color:var(--navy);font-size:1.5rem;margin-bottom:8px;">✉️ College Email Verification</h1>
+    <p style="color:var(--muted);margin-bottom:20px;font-size:0.92rem;">
+      Enter your registered college email ID and the 6-digit verification code to unlock full trusted campus student status.
+    </p>
+
+    {% if target_user and not target_user.is_verified %}
+      <div class="info-banner" style="margin-bottom:16px;">
+        <span>ℹ️ Prototype Verification Code for <strong>{{ target_user.email }}</strong>: <strong>{{ target_user.verification_code }}</strong></span>
+      </div>
+    {% elif target_user and target_user.is_verified %}
+      <div class="flash success" style="margin-bottom:16px;">
+        ✓ {{ target_user.email }} is already verified!
+      </div>
+    {% endif %}
+
+    <form action="{{ url_for('verify_email') }}" method="POST">
+      <div class="form-group">
+        <label for="email">College Email ID</label>
+        <input id="email" type="email" name="email" class="form-control" value="{{ email or '' }}" placeholder="student@campus.edu" required />
+      </div>
+      <div class="form-group">
+        <label for="code">6-Digit Verification Code</label>
+        <input id="code" type="text" name="code" class="form-control" placeholder="Enter 6-digit code" required />
+      </div>
+      <button type="submit" class="btn btn-navy" style="width:100%;">Verify College Email</button>
+    </form>
+
+    <div style="margin-top:16px;text-align:center;">
+      <a href="{{ url_for('home') if session.get('user_id') else url_for('auth') }}" style="color:var(--blue);font-weight:600;font-size:0.9rem;">
+        ← Back
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}
